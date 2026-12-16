@@ -273,7 +273,8 @@ def collect_top_issues(api: OJS, start: dt.date, end: dt.date, n: int):
     for it in data.get("items", []):
         iss = it.get("issue") or {}
         toc, gal = int(it.get("tocViews") or 0), int(it.get("issueGalleyViews") or 0)
-        rows.append({"id": iss.get("id"), "label": plain_text(iss.get("identification")),
+        label = re.sub(r"^(.*?\(\d{4}\))\s*:.*$", r"\1", plain_text(iss.get("identification")))
+        rows.append({"id": iss.get("id"), "label": label,
                      "url": iss.get("publishedUrl"), "toc_views": toc,
                      "galley_downloads": gal, "total": toc + gal})
     rows.sort(key=lambda r: r["total"], reverse=True)
@@ -359,21 +360,28 @@ def collect_editorial(api: OJS, last: dt.date, period: str, compute_medians: boo
 
 
 def collect_readership(api: OJS, start: dt.date, end: dt.date, top: int, min_views: int):
+    items, offset = [], 0
     try:
-        data = api.get("/stats/publications/countries", {"dateStart": iso(start), "dateEnd": iso(end),
-                                                         "count": 100, "orderDirection": "DESC"})
+        while True:  # page through every country so totals and counts are complete
+            data = api.get("/stats/publications/countries", {"dateStart": iso(start), "dateEnd": iso(end),
+                                                             "count": 100, "offset": offset,
+                                                             "orderDirection": "DESC"})
+            page = data.get("items", [])
+            items += [(plain_text(i.get("country")) or "Unknown", int(i.get("total") or 0)) for i in page]
+            offset += len(page)
+            if not page or offset >= int(data.get("itemsMax") or 0):
+                break
     except ApiError as e:
         return {"available": False, "reason": str(e).split(":")[0], "countries": [],
                 "other_views": 0, "total_views": 0, "country_count": 0,
                 "suppressed_below": min_views}
-    items = [(plain_text(i.get("country")) or "Unknown", int(i.get("total") or 0))
-             for i in data.get("items", [])]
+    items.sort(key=lambda t: t[1], reverse=True)
     total = sum(v for _, v in items)
     shown = [(c, v) for c, v in items if v >= min_views and c != "Unknown"][:top]
     other = total - sum(v for _, v in shown)
     return {"available": bool(items), "countries": [{"country": c, "views": v} for c, v in shown],
             "other_views": other, "total_views": total,
-            "country_count": len([c for c, v in items if c != "Unknown"]),
+            "country_count": len([c for c, v in items if c != "Unknown" and v > 0]),
             "suppressed_below": min_views,
             **({} if items else {"reason": "no geographic data returned"})}
 

@@ -315,7 +315,7 @@
     $("ds-ed-window").textContent = ed.window.label + " (" + new Date(ed.window.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " to " + new Date(ed.window.end).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ").";
     var eg = $("ds-ed"); eg.textContent = "";
     [["Submissions received", fmt(ed.submissions_received), ed.window.label.replace("Submissions received ", "")],
-     ["Acceptance rate", pct(ed.acceptance_rate), fmt(ed.accepted) + " accepted, " + fmt(ed.declined) + " declined"],
+     ["Acceptance rate", pct(ed.acceptance_rate), "of " + ed.window.label.replace("Submissions received", "submissions received") + " with a final decision"],
      ["Desk rejections", fmt(ed.desk_rejected), "declined without external review"],
      ["Median days to first decision", fmt(ed.median_days_first_decision), "OJS 80% figure: " + fmt(ed.ojs_p80_days_first_decision) + " days"],
      ["Median days to acceptance", fmt(ed.median_days_to_acceptance), ed.n_acceptance ? "based on " + fmt(ed.n_acceptance) + " accepted manuscripts" : "OJS 80% figure: " + fmt(ed.ojs_p80_days_to_acceptance) + " days"]
