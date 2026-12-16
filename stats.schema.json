@@ -30,6 +30,7 @@
   },
   "properties": {
     "schema_version": { "const": "1.0" },
+    "page_url": { "type": "string", "description": "Public URL of the interactive page, used for the link in the OJS snippet." },
     "generated_at": { "type": "string", "format": "date-time", "description": "UTC time the file was built." },
     "journal": {
       "type": "object",
@@ -129,6 +130,7 @@
       "required": ["window", "submissions_received", "acceptance_rate"],
       "additionalProperties": false,
       "properties": {
+        "published": { "type": "boolean", "description": "false = editorial figures held back (PUBLISH_EDITORIAL not set to 1); values are null." },
         "window": {
           "type": "object",
           "required": ["start", "end", "label", "basis"],

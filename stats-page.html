@@ -154,7 +154,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="ds-h-ed">
+  <section aria-labelledby="ds-h-ed" id="ds-ed-section">
     <h2 id="ds-h-ed">Editorial snapshot</h2>
     <p id="ds-ed-window" class="ds-sub"></p>
     <ul class="ds-grid" id="ds-ed"></ul>
@@ -187,6 +187,7 @@
     <p>Figures are taken from the journal's Open Journal Systems (OJS 3.4) statistics and refreshed automatically every day.</p>
     <ul>
       <li><strong>Counting rules.</strong> OJS compiles its access logs once a day. Known bots and crawlers are filtered out and repeat clicks on the same item within 30 seconds are removed, following the COUNTER Release&nbsp;5 Code of Practice. Counts are total views, not unique readers.</li>
+      <li><strong>Automated traffic.</strong> OJS's list of known bots does not catch all automated access, such as some AI and search crawlers. The figures therefore include some non-human traffic, and large month-to-month changes should be read with caution.</li>
       <li><strong>Complete months only.</strong> Because logs are processed overnight, the current month is left out until it is complete.</li>
       <li><strong>Abstract views and downloads.</strong> An abstract view is a visit to an article's landing page. A download is an access to an article file (PDF or other format).</li>
       <li><strong>Privacy.</strong> Country figures come from IP-based location, aggregated to country level. Countries with very few views are grouped together. No individual reader data are collected for this page, and the page sets no cookies.</li>
@@ -265,11 +266,19 @@
 
     // KPI cards
     var k = $("ds-kpis").children;
-    setCard(k[0], "Abstract views", fmt(u.totals_12m.abstract_views), change(u.totals_12m.abstract_views, u.totals_prev_12m.abstract_views));
-    setCard(k[1], "Downloads", fmt(u.totals_12m.downloads), change(u.totals_12m.downloads, u.totals_prev_12m.downloads));
-    setCard(k[2], "Submissions", fmt(ed.submissions_received_last_12m), "received, last 12 months");
-    setCard(k[3], "Acceptance rate", pct(ed.acceptance_rate), ed.window.label.replace("Submissions received", "submissions received"));
-    setCard(k[4], "Median days to first decision", fmt(ed.median_days_first_decision), ed.n_first_decision ? "based on " + fmt(ed.n_first_decision) + " decisions" : "not available");
+    // Year-on-year % change is deliberately not shown: unfiltered automated traffic makes it unreliable.
+    var edOn = ed.published !== false;
+    setCard(k[0], "Abstract views", fmt(u.totals_12m.abstract_views), "last 12 months");
+    setCard(k[1], "Downloads", fmt(u.totals_12m.downloads), "article files, last 12 months");
+    if (edOn) {
+      setCard(k[2], "Submissions", fmt(ed.submissions_received_last_12m), "received, last 12 months");
+      setCard(k[3], "Acceptance rate", pct(ed.acceptance_rate), ed.window.label.replace("Submissions received", "submissions received"));
+      setCard(k[4], "Median days to first decision", fmt(ed.median_days_first_decision), ed.n_first_decision ? "based on " + fmt(ed.n_first_decision) + " decisions" : "not available");
+    } else {
+      setCard(k[2], "Journal homepage views", fmt(u.totals_12m.homepage_views), "last 12 months");
+      k[3].hidden = true; k[4].hidden = true;
+      $("ds-ed-section").hidden = true;
+    }
 
     // Trend table + chart
     var tb = $("ds-trend-table"); tb.textContent = "";
@@ -312,6 +321,7 @@
     });
 
     // Editorial
+    if (edOn) {
     $("ds-ed-window").textContent = ed.window.label + " (" + new Date(ed.window.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " to " + new Date(ed.window.end).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ").";
     var eg = $("ds-ed"); eg.textContent = "";
     [["Submissions received", fmt(ed.submissions_received), ed.window.label.replace("Submissions received ", "")],
@@ -322,6 +332,7 @@
     ].forEach(function (c) {
       eg.appendChild(el("li", { className: "ds-card" }, [el("p", { className: "ds-label", text: c[0] }), el("p", { className: "ds-value", text: c[1] }), el("p", { className: "ds-note", text: c[2] })]));
     });
+    }
 
     // Countries
     var r = s.readership;
@@ -335,7 +346,7 @@
           el("td", { className: "ds-barcell", "aria-hidden": "true" }, [el("div", { className: "ds-bar", style: "width:" + Math.max(1, c.views / max * 100).toFixed(1) + "%" })])]));
       });
       if (r.other_views) gb.appendChild(el("tr", null, [el("th", { scope: "row", text: "All other countries" }), td(fmt(r.other_views), "num"), td((r.other_views / r.total_views * 100).toFixed(1) + "%", "num"), el("td", { className: "ds-barcell" })]));
-      $("ds-geo-note").textContent = "Readers in " + fmt(r.country_count) + " countries viewed DTEIJ articles in this period. Countries with fewer than " + r.suppressed_below + " views, and views that could not be located, are included in “All other countries”.";
+      $("ds-geo-note").textContent = "Views came from " + fmt(r.country_count) + " countries in this period. Countries with fewer than " + r.suppressed_below + " views, and views that could not be located, are included in “All other countries”. Country figures include some automated traffic that OJS does not filter out, which can inflate counts for countries that host large data centres.";
     }
   }
 

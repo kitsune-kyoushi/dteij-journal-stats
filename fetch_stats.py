@@ -329,7 +329,7 @@ def collect_medians(api: OJS, start: dt.date, end: dt.date) -> dict:
             "median_days_to_acceptance": med(accept_days), "n_acceptance": len(accept_days)}
 
 
-def collect_editorial(api: OJS, last: dt.date, period: str, compute_medians: bool):
+def collect_editorial(api: OJS, last: dt.date, period: str, compute_medians: bool, publish: bool = True):
     if period == "rolling-12":
         start, end = add_months(last, -11), month_end(last)
         label = f"Submissions received {start:%b %Y} to {end:%b %Y}"
@@ -337,9 +337,14 @@ def collect_editorial(api: OJS, last: dt.date, period: str, compute_medians: boo
         year = last.year - 1 if last.month < 12 else last.year
         start, end = dt.date(year, 1, 1), dt.date(year, 12, 31)
         label = f"Submissions received in {year}"
+    if not publish:  # held back: publish no editorial figures at all
+        return {"published": False,
+                "window": {"start": iso(start), "end": iso(end), "label": label, "basis": "submission date"},
+                "submissions_received": None, "acceptance_rate": None}
     s = editorial_stats(api, start, end)
     r12 = editorial_stats(api, add_months(last, -11), month_end(last))
     out = {
+        "published": True,
         "window": {"start": iso(start), "end": iso(end), "label": label, "basis": "submission date"},
         "submissions_received": s.get("submissionsReceived"),
         "submissions_received_last_12m": r12.get("submissionsReceived"),
@@ -415,12 +420,15 @@ def render_snippet(s: dict) -> str:
     out = [f'<!-- DTEIJ journal statistics: generated {e(s["generated_at"])} by fetch_stats.py. '
            f'Replace the whole page content each month. -->',
            '<div id="dteij-stats" style="line-height:1.55;">',
+           (f'<p style="font-size:1rem;margin:0 0 .6rem;"><a href="{e(s["page_url"])}" style="color:#006798;'
+            f'font-weight:700;">Open the interactive version of this page</a> (updated daily, with charts).</p>'
+            if s.get("page_url") else ''),
            f'<p style="font-size:.9rem;color:{muted};">Figures for the 12 complete months '
            f'{e(per["window_label"])}. Last updated {e(s["generated_at"][:10])}.</p>',
            f'<h2 {h2}>Readership</h2><div>',
            card("Abstract views", fmt(t["abstract_views"]), "last 12 months"),
            card("Downloads", fmt(t["downloads"]), "article files, last 12 months"),
-           card("Submissions received", fmt(ed["submissions_received_last_12m"]), "last 12 months"),
+           card("Journal homepage views", fmt(t.get("homepage_views")), "last 12 months"),
            '</div>']
     mx = max([m["abstract_views"] + m["downloads"] for m in u["monthly"]] + [1])
     out.append(f'<table style="width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0;">'
@@ -447,15 +455,16 @@ def render_snippet(s: dict) -> str:
                    f'<td {tdr}>{fmt(a["downloads"])}</td></tr>')
     out.append('</tbody></table>')
 
-    out.append(f'<h2 {h2}>Editorial snapshot</h2><p style="font-size:.9rem;color:{muted};">'
+    if ed.get("published", True):
+      out.append(f'<h2 {h2}>Editorial snapshot</h2><p style="font-size:.9rem;color:{muted};">'
                f'{e(ed["window"]["label"])}.</p><div>')
-    out.append(card("Submissions received", fmt(ed["submissions_received"]), ed["window"]["label"]))
-    out.append(card("Acceptance rate", pct(ed["acceptance_rate"]), "of submissions with a final decision"))
-    out.append(card("Median days to first decision", fmt(ed["median_days_first_decision"]),
-                    f'n = {fmt(ed["n_first_decision"])} submissions'))
-    out.append(card("Median days to acceptance", fmt(ed["median_days_to_acceptance"]),
-                    f'n = {fmt(ed["n_acceptance"])} accepted'))
-    out.append('</div>')
+      out.append(card("Submissions received", fmt(ed["submissions_received"]), ed["window"]["label"]))
+      out.append(card("Acceptance rate", pct(ed["acceptance_rate"]), "of submissions with a final decision"))
+      out.append(card("Median days to first decision", fmt(ed["median_days_first_decision"]),
+                      f'n = {fmt(ed["n_first_decision"])} submissions'))
+      out.append(card("Median days to acceptance", fmt(ed["median_days_to_acceptance"]),
+                      f'n = {fmt(ed["n_acceptance"])} accepted'))
+      out.append('</div>')
 
     rd = s["readership"]
     if rd["available"]:
@@ -464,13 +473,18 @@ def render_snippet(s: dict) -> str:
         for c in rd["countries"]:
             out.append(f'<tr><td {td}>{e(c["country"])}</td><td {tdr}>{fmt(c["views"])}</td></tr>')
         out.append(f'<tr><td {td}>All other countries</td><td {tdr}>{fmt(rd["other_views"])}</td></tr></tbody></table>')
+        out.append(f'<p style="font-size:.85rem;color:{muted};">Country figures include some automated traffic '
+                   'that OJS does not filter out, which can inflate counts for countries that host large data centres.</p>')
 
     out.append(f'<h2 {h2}>About these statistics</h2><p style="font-size:.9rem;">Usage figures come from the '
                'journal\'s Open Journal Systems (OJS 3.4) statistics. OJS compiles its access logs once a day, '
                'filters out known bots and removes repeat clicks within 30 seconds, following the COUNTER '
-               'Release 5 Code of Practice. Only complete months are shown. Editorial figures cover submissions '
-               'received in the stated period; the acceptance rate counts only submissions that have received '
-               'a final decision. Country figures are aggregated from IP-based location and no individual '
+               'Release 5 Code of Practice. OJS\'s list of known bots does not catch all automated traffic, such '
+               'as some AI and search crawlers, so the figures include some non-human access and large '
+               'month-to-month changes should be read with caution. Only complete months are shown. '
+               + ('Editorial figures cover submissions received in the stated period; the acceptance rate counts '
+                  'only submissions that have received a final decision. ' if ed.get("published", True) else '')
+               + 'Country figures are aggregated from IP-based location and no individual '
                'reader data are published.</p></div>')
     return "\n".join(out)
 
@@ -490,7 +504,8 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
     top12 = collect_top_articles(api, win_start, win_end, cfg["top_n"])
     top_since = collect_top_articles(api, since, win_end, cfg["top_n"])
     issues = collect_top_issues(api, win_start, win_end, cfg["top_n"])
-    editorial = collect_editorial(api, last, cfg["editorial_period"], cfg["compute_medians"])
+    editorial = collect_editorial(api, last, cfg["editorial_period"], cfg["compute_medians"],
+                                  cfg["publish_editorial"])
     readership = collect_readership(api, win_start, win_end, cfg["top_countries"], cfg["min_country_views"])
 
     return {
@@ -501,13 +516,15 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
         "period": {"window_start": iso(win_start), "window_end": iso(win_end),
                    "window_label": f"{win_start:%B %Y} to {win_end:%B %Y}",
                    "last_complete_month": ym(last), "lag_days": cfg["lag_days"]},
+        **({"page_url": cfg["page_url"]} if cfg["page_url"] else {}),
         "usage": usage,
         "top_articles": {"last_12_months": top12, "since": iso(since), "since_start": top_since},
         "top_issues": {"last_12_months": issues},
         "editorial": editorial,
         "readership": readership,
         "notes": [
-            "Usage counts are total (not unique) views compiled nightly by OJS, with bots and double-clicks removed.",
+            "Usage counts are total (not unique) views compiled nightly by OJS, with known bots and double-clicks removed.",
+            "OJS's bot list does not catch all automated traffic; usage and country figures include some.",
             "Days to first decision counts author-facing decisions (accept, revisions, decline); sending a "
             "manuscript to review is not counted as a decision.",
             "ojs_p80_* fields are OJS's own figures: the number of days within which 80% of submissions "
@@ -563,6 +580,8 @@ def main(argv=None) -> int:
         "since": os.environ.get("STATS_SINCE", "2023-01-01").strip() or "2023-01-01",
         "editorial_period": os.environ.get("EDITORIAL_PERIOD", "previous-year").strip() or "previous-year",
         "compute_medians": os.environ.get("COMPUTE_MEDIANS", "1").strip() != "0",
+        "publish_editorial": os.environ.get("PUBLISH_EDITORIAL", "0").strip() == "1",
+        "page_url": os.environ.get("PAGE_URL", "").strip(),
         "min_country_views": env_int("MIN_COUNTRY_VIEWS", 5),
         "top_countries": env_int("TOP_COUNTRIES", 10),
     }
