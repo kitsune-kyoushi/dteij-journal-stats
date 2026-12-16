@@ -1,0 +1,93 @@
+# Builds stats.json from the DTEIJ OJS API once a day and publishes the
+# statistics page to GitHub Pages.
+#
+# One-off setup (see SETUP.md):
+#   Settings > Secrets and variables > Actions > Secrets:    OJS_API_TOKEN
+#   Settings > Secrets and variables > Actions > Variables:  OJS_BASE_URL  (and optional OJS_CONTEXT_ID)
+#   Settings > Pages > Build and deployment > Source:        GitHub Actions
+#
+# The token exists only as an encrypted secret. It is passed to the script as
+# an environment variable, GitHub masks it in logs, and the script refuses to
+# write any file that contains it.
+
+name: Journal statistics
+
+on:
+  schedule:
+    - cron: "17 5 * * *"     # 05:17 UTC daily, after OJS's nightly log processing
+  workflow_dispatch:          # "Run workflow" button for manual refreshes
+
+permissions:
+  contents: write             # commit the dated data snapshot
+  pages: write                # deploy to GitHub Pages
+  id-token: write             # required by actions/deploy-pages
+
+concurrency:
+  group: journal-stats
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional schema validator
+        run: pip install --quiet jsonschema
+
+      - name: Fetch statistics from OJS
+        env:
+          OJS_BASE_URL: ${{ vars.OJS_BASE_URL }}
+          OJS_CONTEXT_ID: ${{ vars.OJS_CONTEXT_ID }}
+          OJS_API_TOKEN: ${{ secrets.OJS_API_TOKEN }}
+        run: |
+          mkdir -p _site
+          python fetch_stats.py --out _site/stats.json --snippet _site/stats-snippet.html
+
+      - name: Assemble site
+        run: |
+          sed 's/data-preview="on"/data-preview="off"/' stats-page.html > _site/index.html
+          touch _site/.nojekyll
+
+      # Keep a copy in the repo only when the figures change (roughly monthly).
+      # This gives an auditable history and keeps the repository "active", so
+      # GitHub does not pause the schedule after 60 days without commits.
+      - name: Commit data snapshot if the figures changed
+        run: |
+          mkdir -p data
+          strip() { python - "$1" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1])); d.pop("generated_at", None); print(json.dumps(d, sort_keys=True))
+          PY
+          }
+          if [ ! -f data/stats.json ] || [ "$(strip data/stats.json)" != "$(strip _site/stats.json)" ]; then
+            cp _site/stats.json data/stats.json
+            MONTH=$(python -c "import json;print(json.load(open('_site/stats.json'))['period']['last_complete_month'])")
+            cp _site/stats.json "data/stats-to-$MONTH.json"
+            git config user.name  "dteij-stats-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "Statistics snapshot $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "Figures unchanged; no commit."
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dteij.example/stats.schema.json",
+  "title": "DTEIJ public journal statistics",
+  "description": "Aggregated, public-safe statistics produced daily by fetch_stats.py from the OJS 3.4 REST API. Contains no personal data and no credentials.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "journal", "period", "usage", "top_articles", "top_issues", "editorial", "readership"],
+  "additionalProperties": false,
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "countOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+    "url": { "type": ["string", "null"], "pattern": "^https?://" },
+    "article": {
+      "type": "object",
+      "required": ["rank", "id", "title", "url", "abstract_views", "downloads", "total"],
+      "additionalProperties": false,
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1 },
+        "id": { "type": ["integer", "null"] },
+        "title": { "type": "string" },
+        "authors": { "type": "string", "description": "Short author string as shown publicly on the article page, e.g. 'Smith et al.'" },
+        "url": { "$ref": "#/$defs/url" },
+        "abstract_views": { "$ref": "#/$defs/count" },
+        "downloads": { "$ref": "#/$defs/count" },
+        "total": { "$ref": "#/$defs/count" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "generated_at": { "type": "string", "format": "date-time", "description": "UTC time the file was built." },
+    "journal": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {
+        "name": { "type": "string" },
+        "abbreviation": { "type": "string" },
+        "url": { "type": "string" },
+        "platform": { "type": "string" }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": ["window_start", "window_end", "window_label", "last_complete_month"],
+      "properties": {
+        "window_start": { "$ref": "#/$defs/date" },
+        "window_end": { "$ref": "#/$defs/date" },
+        "window_label": { "type": "string" },
+        "last_complete_month": { "$ref": "#/$defs/month" },
+        "lag_days": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "required": ["monthly", "totals_12m", "totals_prev_12m", "totals_since"],
+      "properties": {
+        "monthly": {
+          "type": "array", "minItems": 12, "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["month", "abstract_views", "downloads"],
+            "properties": {
+              "month": { "$ref": "#/$defs/month" },
+              "abstract_views": { "$ref": "#/$defs/count" },
+              "downloads": { "$ref": "#/$defs/count" },
+              "homepage_views": { "$ref": "#/$defs/countOrNull" }
+            }
+          }
+        },
+        "totals_12m": { "$ref": "#/properties/usage/$defs/totals" },
+        "totals_prev_12m": { "$ref": "#/properties/usage/$defs/totals" },
+        "totals_since": {
+          "type": "object",
+          "required": ["since", "abstract_views", "downloads"],
+          "properties": {
+            "since": { "$ref": "#/$defs/date" },
+            "abstract_views": { "$ref": "#/$defs/count" },
+            "downloads": { "$ref": "#/$defs/count" }
+          }
+        }
+      },
+      "$defs": {
+        "totals": {
+          "type": "object",
+          "required": ["abstract_views", "downloads"],
+          "properties": {
+            "abstract_views": { "$ref": "#/$defs/count" },
+            "downloads": { "$ref": "#/$defs/count" },
+            "homepage_views": { "$ref": "#/$defs/countOrNull" }
+          }
+        }
+      }
+    },
+    "top_articles": {
+      "type": "object",
+      "required": ["last_12_months", "since", "since_start"],
+      "properties": {
+        "last_12_months": { "type": "array", "items": { "$ref": "#/$defs/article" } },
+        "since": { "$ref": "#/$defs/date" },
+        "since_start": { "type": "array", "items": { "$ref": "#/$defs/article" } }
+      }
+    },
+    "top_issues": {
+      "type": "object",
+      "required": ["last_12_months"],
+      "properties": {
+        "last_12_months": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "toc_views", "galley_downloads", "total"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": ["integer", "null"] },
+              "label": { "type": "string" },
+              "url": { "$ref": "#/$defs/url" },
+              "toc_views": { "$ref": "#/$defs/count" },
+              "galley_downloads": { "$ref": "#/$defs/count" },
+              "total": { "$ref": "#/$defs/count" }
+            }
+          }
+        }
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "required": ["window", "submissions_received", "acceptance_rate"],
+      "additionalProperties": false,
+      "properties": {
+        "window": {
+          "type": "object",
+          "required": ["start", "end", "label", "basis"],
+          "properties": {
+            "start": { "$ref": "#/$defs/date" },
+            "end": { "$ref": "#/$defs/date" },
+            "label": { "type": "string" },
+            "basis": { "const": "submission date" }
+          }
+        },
+        "submissions_received": { "$ref": "#/$defs/countOrNull" },
+        "submissions_received_last_12m": { "$ref": "#/$defs/countOrNull" },
+        "accepted": { "$ref": "#/$defs/countOrNull" },
+        "declined": { "$ref": "#/$defs/countOrNull" },
+        "desk_rejected": { "$ref": "#/$defs/countOrNull" },
+        "acceptance_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "OJS acceptanceRate: accepted / (accepted + declined) among submissions received in the window." },
+        "median_days_first_decision": { "$ref": "#/$defs/countOrNull" },
+        "n_first_decision": { "$ref": "#/$defs/countOrNull" },
+        "median_days_to_acceptance": { "$ref": "#/$defs/countOrNull" },
+        "n_acceptance": { "$ref": "#/$defs/countOrNull" },
+        "ojs_p80_days_first_decision": { "$ref": "#/$defs/countOrNull", "description": "OJS daysToDecision: days within which 80% of submissions got any first decision." },
+        "ojs_p80_days_to_acceptance": { "$ref": "#/$defs/countOrNull", "description": "OJS daysToAccept: 80th percentile." }
+      }
+    },
+    "readership": {
+      "type": "object",
+      "required": ["available", "countries", "other_views", "total_views", "suppressed_below"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["country", "views"],
+            "additionalProperties": false,
+            "properties": { "country": { "type": "string" }, "views": { "$ref": "#/$defs/count" } }
+          }
+        },
+        "other_views": { "$ref": "#/$defs/count" },
+        "total_views": { "$ref": "#/$defs/count" },
+        "country_count": { "$ref": "#/$defs/count" },
+        "suppressed_below": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

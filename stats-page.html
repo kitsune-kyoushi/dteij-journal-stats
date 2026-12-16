@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal Statistics | Design and Technology Education: An International Journal</title>
+<meta name="description" content="Readership and editorial statistics for Design and Technology Education: An International Journal (DTEIJ), updated daily from the journal's OJS platform.">
+<!-- No cookies, no analytics. The only external request is Chart.js from cdnjs.
+     If stats.json is served from another host, add that host to connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+/* ---- Theme: change these to match the journal theme ---------------------- */
+#dteij-stats{
+  --ds-navy:#0a303f;        /* headings, KPI values */
+  --ds-accent:#1b7f86;      /* card rules, country bars */
+  --ds-link:#006798;        /* links (OJS default theme link colour) */
+  --ds-text:#1f2a30;
+  --ds-muted:#5b6770;       /* secondary text: 5.8:1 on white */
+  --ds-line:#dde3e7;
+  --ds-soft:#f3f6f8;
+  --ds-surface:#ffffff;
+  --ds-series-1:#008c99;    /* chart: abstract views (validated pair, CVD-safe) */
+  --ds-series-2:#b4541a;    /* chart: downloads */
+  --ds-notice-bg:#fdf6e7; --ds-notice-ink:#6b4500; --ds-notice-line:#e2c27d;
+  --ds-font:Lato,"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ds-radius:6px;
+}
+/* -------------------------------------------------------------------------- */
+#dteij-stats{font-family:var(--ds-font);color:var(--ds-text);line-height:1.55;max-width:980px;margin:0 auto;padding:16px}
+#dteij-stats *{box-sizing:border-box}
+#dteij-stats a{color:var(--ds-link);text-underline-offset:2px}
+#dteij-stats a:focus-visible,#dteij-stats button:focus-visible,#dteij-stats summary:focus-visible,#dteij-stats [tabindex]:focus-visible{outline:3px solid var(--ds-link);outline-offset:2px}
+#dteij-stats h1{font-size:1.6rem;font-weight:900;color:var(--ds-navy);margin:0 0 .25rem;line-height:1.25}
+#dteij-stats h2{font-size:1.3rem;font-weight:900;color:var(--ds-navy);margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:3px solid var(--ds-navy);line-height:1.3}
+#dteij-stats h3{font-size:1rem;font-weight:700;color:var(--ds-navy);margin:1.2rem 0 .4rem}
+#dteij-stats p{margin:.4rem 0 .8rem}
+#dteij-stats .ds-sub{color:var(--ds-muted);margin:0 0 .4rem}
+#dteij-stats .ds-meta{font-size:.88rem;color:var(--ds-muted)}
+#dteij-stats .ds-small{font-size:.85rem;color:var(--ds-muted)}
+#dteij-stats .ds-notice{background:var(--ds-notice-bg);color:var(--ds-notice-ink);border:1px solid var(--ds-notice-line);border-left-width:5px;border-radius:var(--ds-radius);padding:10px 14px;margin:1rem 0}
+#dteij-stats .ds-notice[hidden]{display:none}
+#dteij-stats .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:.8rem 0;padding:0;list-style:none}
+#dteij-stats .ds-card{background:var(--ds-surface);border:1px solid var(--ds-line);border-top:4px solid var(--ds-accent);border-radius:var(--ds-radius);padding:12px 14px}
+#dteij-stats .ds-card.ds-key{border-top-color:var(--ds-navy)}
+#dteij-stats .ds-label{font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-muted);margin:0}
+#dteij-stats .ds-value{font-size:1.9rem;font-weight:900;color:var(--ds-navy);line-height:1.15;margin:.2rem 0;font-variant-numeric:tabular-nums}
+#dteij-stats .ds-note{font-size:.8rem;color:var(--ds-muted);margin:0}
+#dteij-stats figure{margin:.6rem 0;border:1px solid var(--ds-line);border-radius:var(--ds-radius);padding:12px;background:var(--ds-surface)}
+#dteij-stats figcaption{font-weight:700;color:var(--ds-navy);font-size:.95rem;margin:0 0 .5rem}
+#dteij-stats .ds-chart{position:relative;height:280px}
+#dteij-stats .ds-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 .4rem;padding:0;list-style:none;font-size:.85rem;color:var(--ds-text)}
+#dteij-stats .ds-legend span[aria-hidden]{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+#dteij-stats .ds-legend .ds-l2 span[aria-hidden]{border-top-style:dashed}
+#dteij-stats details{margin:.5rem 0}
+#dteij-stats summary{cursor:pointer;color:var(--ds-link);font-size:.9rem;min-height:32px;padding:4px 0}
+#dteij-stats .ds-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#dteij-stats table{border-collapse:collapse;width:100%;font-size:.88rem}
+#dteij-stats caption{text-align:left;color:var(--ds-muted);font-size:.85rem;padding:0 0 .4rem}
+#dteij-stats th,#dteij-stats td{padding:7px 8px;border-bottom:1px solid var(--ds-line);text-align:left;vertical-align:top}
+#dteij-stats th{color:var(--ds-navy);background:var(--ds-soft);font-weight:700}
+#dteij-stats .num{text-align:right;font-variant-numeric:tabular-nums}
+#dteij-stats td.num{white-space:nowrap}
+#dteij-stats tbody th{background:transparent;font-weight:600;color:var(--ds-text)}
+#dteij-stats .ds-authors{display:block;color:var(--ds-muted);font-size:.8rem}
+#dteij-stats .ds-toggle{display:inline-flex;border:1px solid var(--ds-line);border-radius:999px;padding:3px;margin:0 0 .6rem;gap:2px;background:var(--ds-soft)}
+#dteij-stats .ds-toggle button{font:inherit;font-size:.85rem;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:transparent;color:var(--ds-text);cursor:pointer}
+#dteij-stats .ds-toggle button[aria-pressed="true"]{background:var(--ds-navy);color:#fff;font-weight:700}
+#dteij-stats .ds-bar{height:10px;border-radius:0 4px 4px 0;background:var(--ds-accent);min-width:2px}
+#dteij-stats .ds-barcell{width:38%}
+#dteij-stats dl{margin:.4rem 0}
+#dteij-stats dt{font-weight:700;color:var(--ds-navy);margin-top:.6rem}
+#dteij-stats dd{margin:.1rem 0 0}
+#dteij-stats .ds-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#dteij-stats [data-loading] .ds-value{color:var(--ds-line)}
+@media (min-width:700px){#dteij-stats{padding:24px}#dteij-stats h1{font-size:1.9rem}#dteij-stats .ds-chart{height:320px}}
+@media (max-width:520px){#dteij-stats{padding:12px}#dteij-stats .ds-barcell{display:none}#dteij-stats .ds-value{font-size:1.6rem}#dteij-stats table{font-size:.82rem}#dteij-stats th,#dteij-stats td{padding:6px 5px}#dteij-stats .ds-grid{grid-template-columns:1fr 1fr}}
+@media (forced-colors:active){#dteij-stats .ds-bar{background:CanvasText}#dteij-stats .ds-card{border-top-color:CanvasText}}
+@media print{#dteij-stats .ds-toggle,#dteij-stats summary{display:none}#dteij-stats details>*{display:block}}
+</style>
+</head>
+<body>
+<div id="dteij-stats"
+     data-stats-url="stats.json"
+     data-preview="on"
+     data-stale-days="3">
+
+<header>
+  <h1>Journal statistics</h1>
+  <p class="ds-sub">Readership and editorial activity for <em>Design and Technology Education: An International Journal</em> (DTEIJ).</p>
+  <p class="ds-meta" id="ds-updated" aria-live="polite">Loading the latest figures…</p>
+  <div class="ds-notice" id="ds-notice" role="status" hidden></div>
+</header>
+
+<main id="ds-main" data-loading>
+  <section aria-labelledby="ds-h-head">
+    <h2 id="ds-h-head" class="ds-sr">Headline figures</h2>
+    <ul class="ds-grid" id="ds-kpis">
+      <li class="ds-card ds-key"><p class="ds-label">Abstract views</p><p class="ds-value">–</p><p class="ds-note">last 12 months</p></li>
+      <li class="ds-card ds-key"><p class="ds-label">Downloads</p><p class="ds-value">–</p><p class="ds-note">last 12 months</p></li>
+      <li class="ds-card"><p class="ds-label">Submissions</p><p class="ds-value">–</p><p class="ds-note">last 12 months</p></li>
+      <li class="ds-card"><p class="ds-label">Acceptance rate</p><p class="ds-value">–</p><p class="ds-note">&nbsp;</p></li>
+      <li class="ds-card"><p class="ds-label">Median days to first decision</p><p class="ds-value">–</p><p class="ds-note">&nbsp;</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="ds-h-trend">
+    <h2 id="ds-h-trend">Readership over the last 12 months</h2>
+    <figure>
+      <figcaption id="ds-trend-cap">Monthly abstract views and article downloads</figcaption>
+      <ul class="ds-legend" aria-hidden="true">
+        <li><span aria-hidden="true" style="border-color:var(--ds-series-1)"></span>Abstract views</li>
+        <li class="ds-l2"><span aria-hidden="true" style="border-color:var(--ds-series-2)"></span>Downloads</li>
+      </ul>
+      <div class="ds-chart" id="ds-chart-wrap"><canvas id="ds-chart" role="img" aria-labelledby="ds-trend-cap" aria-describedby="ds-trend-desc"></canvas></div>
+      <p class="ds-sr" id="ds-trend-desc"></p>
+      <details id="ds-trend-details">
+        <summary>Show the data as a table</summary>
+        <div class="ds-scroll" role="region" aria-label="Monthly readership table" tabindex="0">
+          <table>
+            <caption>Monthly views (complete months only)</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col" class="num">Abstract views</th><th scope="col" class="num">Downloads</th><th scope="col" class="num">Journal homepage</th></tr></thead>
+            <tbody id="ds-trend-table"></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+    <p class="ds-small" id="ds-since"></p>
+  </section>
+
+  <section aria-labelledby="ds-h-top">
+    <h2 id="ds-h-top">Most-read articles</h2>
+    <div class="ds-toggle" role="group" aria-label="Time period for most-read articles">
+      <button type="button" aria-pressed="true" data-period="last_12_months">Last 12 months</button>
+      <button type="button" aria-pressed="false" data-period="since_start" id="ds-since-btn">Since 2023</button>
+    </div>
+    <div class="ds-scroll" role="region" aria-labelledby="ds-h-top" tabindex="0">
+      <table>
+        <caption id="ds-top-cap">Ranked by abstract views plus downloads</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Article</th><th scope="col" class="num">Abstract views</th><th scope="col" class="num">Downloads</th></tr></thead>
+        <tbody id="ds-top-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="ds-h-issues">
+    <h2 id="ds-h-issues">Issue views</h2>
+    <div class="ds-scroll" role="region" aria-labelledby="ds-h-issues" tabindex="0">
+      <table>
+        <caption>Most-visited issues in the last 12 months (table of contents views and whole-issue downloads)</caption>
+        <thead><tr><th scope="col">Issue</th><th scope="col" class="num">Contents page views</th><th scope="col" class="num">Issue downloads</th></tr></thead>
+        <tbody id="ds-issue-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="ds-h-ed">
+    <h2 id="ds-h-ed">Editorial snapshot</h2>
+    <p id="ds-ed-window" class="ds-sub"></p>
+    <ul class="ds-grid" id="ds-ed"></ul>
+    <details>
+      <summary>How these figures are calculated</summary>
+      <dl>
+        <dt>Submissions received</dt><dd>Manuscripts submitted in the period, as recorded by OJS.</dd>
+        <dt>Acceptance rate</dt><dd>Accepted manuscripts as a share of those submitted in the period that have received a final decision (accept or decline). Manuscripts still under review are not counted.</dd>
+        <dt>Median days to first decision</dt><dd>Half of manuscripts received their first decision (accept, revisions or decline) within this many days of submission. Sending a manuscript out for review is not counted as a decision.</dd>
+        <dt>Median days to acceptance</dt><dd>Half of accepted manuscripts were accepted within this many days of first submission, including time spent on revisions.</dd>
+        <dt>OJS 80% figure</dt><dd>OJS's own dashboard reports the number of days within which 80% of submissions received a decision of any kind; that figure is shown for reference.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section aria-labelledby="ds-h-geo" id="ds-geo-section">
+    <h2 id="ds-h-geo">Readership by country</h2>
+    <div class="ds-scroll" role="region" aria-labelledby="ds-h-geo" tabindex="0">
+      <table>
+        <caption id="ds-geo-cap">Article views by country, last 12 months</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col" class="num">Views</th><th scope="col" class="num">Share</th><th scope="col" class="ds-barcell"><span class="ds-sr">Bar</span></th></tr></thead>
+        <tbody id="ds-geo-table"></tbody>
+      </table>
+    </div>
+    <p class="ds-small" id="ds-geo-note"></p>
+  </section>
+
+  <section aria-labelledby="ds-h-about">
+    <h2 id="ds-h-about">About these statistics</h2>
+    <p>Figures are taken from the journal's Open Journal Systems (OJS 3.4) statistics and refreshed automatically every day.</p>
+    <ul>
+      <li><strong>Counting rules.</strong> OJS compiles its access logs once a day. Known bots and crawlers are filtered out and repeat clicks on the same item within 30 seconds are removed, following the COUNTER Release&nbsp;5 Code of Practice. Counts are total views, not unique readers.</li>
+      <li><strong>Complete months only.</strong> Because logs are processed overnight, the current month is left out until it is complete.</li>
+      <li><strong>Abstract views and downloads.</strong> An abstract view is a visit to an article's landing page. A download is an access to an article file (PDF or other format).</li>
+      <li><strong>Privacy.</strong> Country figures come from IP-based location, aggregated to country level. Countries with very few views are grouped together. No individual reader data are collected for this page, and the page sets no cookies.</li>
+      <li><strong>Interpretation.</strong> Usage describes reach, not quality. These figures should not be used to judge individual articles or authors.</li>
+    </ul>
+    <p class="ds-small">Citation indicators (Scopus, SCImago, OpenAlex) are on the <a href="https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/metrics">Journal Metrics</a> page.</p>
+  </section>
+</main>
+
+<noscript><p class="ds-notice">This page needs JavaScript to display live statistics. A text version is available on the journal website.</p></noscript>
+
+<!-- Sample data: shown only when data-preview="on" AND stats.json cannot be loaded.
+     The deployment scripts switch data-preview to "off". -->
+<script type="application/json" id="ds-sample">{"schema_version":"1.0","generated_at":"2026-12-09T06:47:00Z","journal":{"name":"Design and Technology Education: An International Journal","abbreviation":"DTEIJ","url":"http://127.0.0.1:8765/DesignTechnologyEducation","platform":"OJS 3.4"},"period":{"window_start":"2025-12-01","window_end":"2026-11-30","window_label":"December 2025 to November 2026","last_complete_month":"2026-11","lag_days":2},"usage":{"monthly":[{"month":"2025-12","abstract_views":3380,"downloads":2244,"homepage_views":896},{"month":"2026-01","abstract_views":4316,"downloads":3388,"homepage_views":1114},{"month":"2026-02","abstract_views":5246,"downloads":3297,"homepage_views":1310},{"month":"2026-03","abstract_views":5403,"downloads":3143,"homepage_views":1512},{"month":"2026-04","abstract_views":5533,"downloads":2772,"homepage_views":1264},{"month":"2026-05","abstract_views":5247,"downloads":2784,"homepage_views":1156},{"month":"2026-06","abstract_views":5644,"downloads":3195,"homepage_views":1383},{"month":"2026-07","abstract_views":3363,"downloads":2217,"homepage_views":987},{"month":"2026-08","abstract_views":3972,"downloads":2241,"homepage_views":958},{"month":"2026-09","abstract_views":4720,"downloads":3153,"homepage_views":1527},{"month":"2026-10","abstract_views":5307,"downloads":3207,"homepage_views":1515},{"month":"2026-11","abstract_views":4701,"downloads":2990,"homepage_views":1399}],"totals_12m":{"abstract_views":56832,"downloads":34631,"homepage_views":15021},"totals_prev_12m":{"abstract_views":50716,"downloads":31873,"homepage_views":13028},"totals_since":{"since":"2023-01-01","abstract_views":189685,"downloads":119696}},"top_articles":{"last_12_months":[{"id":3100,"title":"Sample: Designerly thinking in primary classrooms & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3100","abstract_views":890,"downloads":795,"total":1685,"rank":1},{"id":3101,"title":"Sample: Assessing iterative prototyping & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3101","abstract_views":499,"downloads":398,"total":897,"rank":2},{"id":3104,"title":"Sample: Making and tinkering in early years settings & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3104","abstract_views":386,"downloads":268,"total":654,"rank":3},{"id":3102,"title":"Sample: Teacher identity in design and technology & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3102","abstract_views":243,"downloads":202,"total":445,"rank":4},{"id":3103,"title":"Sample: Sustainability in the D&T curriculum & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3103","abstract_views":216,"downloads":125,"total":341,"rank":5},{"id":3109,"title":"Sample: Comparative judgement for design portfolios & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3109","abstract_views":201,"downloads":125,"total":326,"rank":6},{"id":3108,"title":"Sample: Student agency in design projects & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3108","abstract_views":189,"downloads":109,"total":298,"rank":7},{"id":3106,"title":"Sample: Computational thinking through physical computing & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3106","abstract_views":150,"downloads":91,"total":241,"rank":8},{"id":3105,"title":"Sample: Engineering design pedagogy in secondary schools & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3105","abstract_views":137,"downloads":72,"total":209,"rank":9},{"id":3107,"title":"Sample: Craft knowledge and tacit learning & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3107","abstract_views":133,"downloads":57,"total":190,"rank":10}],"since":"2023-01-01","since_start":[{"id":3101,"title":"Sample: Assessing iterative prototyping & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3101","abstract_views":2306,"downloads":1970,"total":4276,"rank":1},{"id":3104,"title":"Sample: Making and tinkering in early years settings & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3104","abstract_views":1760,"downloads":1449,"total":3209,"rank":2},{"id":3100,"title":"Sample: Designerly thinking in primary classrooms & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3100","abstract_views":1694,"downloads":1198,"total":2892,"rank":3},{"id":3102,"title":"Sample: Teacher identity in design and technology & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3102","abstract_views":1814,"downloads":999,"total":2813,"rank":4},{"id":3103,"title":"Sample: Sustainability in the D&T curriculum & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3103","abstract_views":1534,"downloads":637,"total":2171,"rank":5},{"id":3107,"title":"Sample: Craft knowledge and tacit learning & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3107","abstract_views":1195,"downloads":670,"total":1865,"rank":6},{"id":3106,"title":"Sample: Computational thinking through physical computing & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3106","abstract_views":1139,"downloads":708,"total":1847,"rank":7},{"id":3105,"title":"Sample: Engineering design pedagogy in secondary schools & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3105","abstract_views":967,"downloads":438,"total":1405,"rank":8},{"id":3109,"title":"Sample: Comparative judgement for design portfolios & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3109","abstract_views":812,"downloads":562,"total":1374,"rank":9},{"id":3108,"title":"Sample: Student agency in design projects & practice","authors":"Sample Author et al.","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3108","abstract_views":507,"downloads":234,"total":741,"rank":10}]},"top_issues":{"last_12_months":[{"id":200,"label":"Vol. 31 No. 3 (2026)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/200","toc_views":900,"galley_downloads":90,"total":990},{"id":199,"label":"Vol. 31 No. 2 (2026)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/199","toc_views":692,"galley_downloads":69,"total":761},{"id":198,"label":"Vol. 31 No. 1 (2026)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/198","toc_views":562,"galley_downloads":56,"total":618},{"id":197,"label":"Vol. 30 No. 3 (2025)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/197","toc_views":473,"galley_downloads":47,"total":520},{"id":196,"label":"Vol. 30 No. 2 (2025)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/196","toc_views":409,"galley_downloads":40,"total":449},{"id":195,"label":"Vol. 30 No. 1 (2025)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/195","toc_views":360,"galley_downloads":36,"total":396},{"id":194,"label":"Vol. 29 No. 3 (2024)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/194","toc_views":321,"galley_downloads":32,"total":353},{"id":193,"label":"Vol. 29 No. 2 (2024)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/193","toc_views":290,"galley_downloads":29,"total":319},{"id":192,"label":"Vol. 29 No. 1 (2024)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/192","toc_views":264,"galley_downloads":26,"total":290},{"id":191,"label":"Vol. 28 No. 3 (2023)","url":"https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/191","toc_views":243,"galley_downloads":24,"total":267}]},"editorial":{"window":{"start":"2025-01-01","end":"2025-12-31","label":"Submissions received in 2025","basis":"submission date"},"submissions_received":54,"submissions_received_last_12m":57,"accepted":20,"declined":27,"desk_rejected":17,"acceptance_rate":0.43,"ojs_p80_days_first_decision":19,"ojs_p80_days_to_acceptance":214,"median_days_first_decision":79,"n_first_decision":54,"median_days_to_acceptance":168,"n_acceptance":19},"readership":{"available":true,"countries":[{"country":"United Kingdom","views":9100},{"country":"United States","views":4300},{"country":"Australia","views":1900},{"country":"India","views":1700},{"country":"South Africa","views":1250},{"country":"Canada","views":980},{"country":"Ireland","views":760},{"country":"Nigeria","views":640},{"country":"Sweden","views":590},{"country":"New Zealand","views":520}],"other_views":1933,"total_views":23673,"country_count":16,"suppressed_below":5},"notes":["Usage counts are total (not unique) views compiled nightly by OJS, with bots and double-clicks removed.","Days to first decision counts author-facing decisions (accept, revisions, decline); sending a manuscript to review is not counted as a decision.","ojs_p80_* fields are OJS's own figures: the number of days within which 80% of submissions received that decision."]}</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"
+        integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"
+        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("dteij-stats");
+  if (!root || root.getAttribute("data-ds-init")) return;
+  root.setAttribute("data-ds-init", "1");
+
+  var STATS_URL = root.getAttribute("data-stats-url") || "stats.json";
+  var PREVIEW = root.getAttribute("data-preview") === "on";
+  var STALE_DAYS = Number(root.getAttribute("data-stale-days") || 3);
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("en-GB");
+  var fmt = function (n) { return (n === null || n === undefined || isNaN(n)) ? "–" : nf.format(n); };
+  var pct = function (r) { return (r === null || r === undefined) ? "–" : Math.round(r * 100) + "%"; };
+  var monthLabel = function (ym, long) {
+    var p = ym.split("-");
+    return new Date(Date.UTC(+p[0], +p[1] - 1, 1)).toLocaleDateString("en-GB", { month: long ? "long" : "short", year: "numeric", timeZone: "UTC" });
+  };
+  var dateLabel = function (iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? iso : d.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London", timeZoneName: "short" });
+  };
+  var safeUrl = function (u) { return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : null; };
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "className") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function td(text, cls) { return el("td", { text: text, className: cls || "" }); }
+  function notice(msg) { var n = $("ds-notice"); n.textContent = msg; n.hidden = false; }
+  function change(cur, prev) {
+    if (!prev || cur === null || cur === undefined) return "last 12 months";
+    var c = Math.round((cur - prev) / prev * 100);
+    return (c >= 0 ? "up " : "down ") + Math.abs(c) + "% on the previous 12 months";
+  }
+  function setCard(li, label, value, note) {
+    li.querySelector(".ds-label").textContent = label;
+    li.querySelector(".ds-value").textContent = value;
+    li.querySelector(".ds-note").textContent = note;
+  }
+
+  function render(s, isSample) {
+    var u = s.usage, ed = s.editorial, per = s.period;
+    $("ds-main").removeAttribute("data-loading");
+    $("ds-updated").textContent = "Figures for " + per.window_label + ". Last updated " + dateLabel(s.generated_at) + ".";
+    if (isSample) notice("Preview: this page is showing built-in sample data because stats.json could not be loaded.");
+    else {
+      var age = (Date.now() - new Date(s.generated_at).getTime()) / 864e5;
+      if (age > STALE_DAYS) notice("These figures were last refreshed " + Math.floor(age) + " days ago. The daily update may be delayed.");
+    }
+
+    // KPI cards
+    var k = $("ds-kpis").children;
+    setCard(k[0], "Abstract views", fmt(u.totals_12m.abstract_views), change(u.totals_12m.abstract_views, u.totals_prev_12m.abstract_views));
+    setCard(k[1], "Downloads", fmt(u.totals_12m.downloads), change(u.totals_12m.downloads, u.totals_prev_12m.downloads));
+    setCard(k[2], "Submissions", fmt(ed.submissions_received_last_12m), "received, last 12 months");
+    setCard(k[3], "Acceptance rate", pct(ed.acceptance_rate), ed.window.label.replace("Submissions received", "submissions received"));
+    setCard(k[4], "Median days to first decision", fmt(ed.median_days_first_decision), ed.n_first_decision ? "based on " + fmt(ed.n_first_decision) + " decisions" : "not available");
+
+    // Trend table + chart
+    var tb = $("ds-trend-table"); tb.textContent = "";
+    u.monthly.forEach(function (m) {
+      tb.appendChild(el("tr", null, [el("th", { scope: "row", text: monthLabel(m.month, true) }), td(fmt(m.abstract_views), "num"), td(fmt(m.downloads), "num"), td(fmt(m.homepage_views), "num")]));
+    });
+    var av = u.monthly.map(function (m) { return m.abstract_views; });
+    var dl = u.monthly.map(function (m) { return m.downloads; });
+    $("ds-trend-desc").textContent = "Line chart, " + per.window_label + ". Abstract views ranged from " + fmt(Math.min.apply(null, av)) + " to " + fmt(Math.max.apply(null, av)) + " a month; downloads ranged from " + fmt(Math.min.apply(null, dl)) + " to " + fmt(Math.max.apply(null, dl)) + ". Full figures are in the data table below the chart.";
+    drawChart(u.monthly);
+    if (u.totals_since) $("ds-since").textContent = "Since " + new Date(u.totals_since.since).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) + ", when the journal moved to the LJMU Open Journals platform: " + fmt(u.totals_since.abstract_views) + " abstract views and " + fmt(u.totals_since.downloads) + " downloads.";
+
+    // Most-read
+    var sinceYear = (s.top_articles.since || "").slice(0, 4);
+    if (sinceYear) $("ds-since-btn").textContent = "Since " + sinceYear;
+    function topTable(key) {
+      var body = $("ds-top-table"); body.textContent = "";
+      var rows = s.top_articles[key] || [];
+      if (!rows.length) { body.appendChild(el("tr", null, [el("td", { colspan: "4", text: "No data for this period." })])); return; }
+      rows.forEach(function (a) {
+        var href = safeUrl(a.url);
+        var title = href ? el("a", { href: href, text: a.title }) : document.createTextNode(a.title);
+        body.appendChild(el("tr", null, [td(String(a.rank)), el("td", null, [title, a.authors ? el("span", { className: "ds-authors", text: a.authors }) : null]), td(fmt(a.abstract_views), "num"), td(fmt(a.downloads), "num")]));
+      });
+      $("ds-top-cap").textContent = (key === "last_12_months" ? "Last 12 months" : "Since " + sinceYear) + ", ranked by abstract views plus downloads";
+    }
+    topTable("last_12_months");
+    Array.prototype.forEach.call(root.querySelectorAll(".ds-toggle button"), function (b, i, all) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(all, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        topTable(b.getAttribute("data-period"));
+      });
+    });
+
+    // Issues
+    var ib = $("ds-issue-table"); ib.textContent = "";
+    (s.top_issues.last_12_months || []).forEach(function (i) {
+      var href = safeUrl(i.url);
+      ib.appendChild(el("tr", null, [el("th", { scope: "row" }, [href ? el("a", { href: href, text: i.label }) : i.label]), td(fmt(i.toc_views), "num"), td(fmt(i.galley_downloads), "num")]));
+    });
+
+    // Editorial
+    $("ds-ed-window").textContent = ed.window.label + " (" + new Date(ed.window.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + " to " + new Date(ed.window.end).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ").";
+    var eg = $("ds-ed"); eg.textContent = "";
+    [["Submissions received", fmt(ed.submissions_received), ed.window.label.replace("Submissions received ", "")],
+     ["Acceptance rate", pct(ed.acceptance_rate), fmt(ed.accepted) + " accepted, " + fmt(ed.declined) + " declined"],
+     ["Desk rejections", fmt(ed.desk_rejected), "declined without external review"],
+     ["Median days to first decision", fmt(ed.median_days_first_decision), "OJS 80% figure: " + fmt(ed.ojs_p80_days_first_decision) + " days"],
+     ["Median days to acceptance", fmt(ed.median_days_to_acceptance), ed.n_acceptance ? "based on " + fmt(ed.n_acceptance) + " accepted manuscripts" : "OJS 80% figure: " + fmt(ed.ojs_p80_days_to_acceptance) + " days"]
+    ].forEach(function (c) {
+      eg.appendChild(el("li", { className: "ds-card" }, [el("p", { className: "ds-label", text: c[0] }), el("p", { className: "ds-value", text: c[1] }), el("p", { className: "ds-note", text: c[2] })]));
+    });
+
+    // Countries
+    var r = s.readership;
+    if (!r || !r.available || !r.countries.length) { $("ds-geo-section").hidden = true; }
+    else {
+      var gb = $("ds-geo-table"); gb.textContent = "";
+      var max = r.countries[0].views || 1;
+      r.countries.forEach(function (c) {
+        var share = r.total_views ? (c.views / r.total_views * 100) : 0;
+        gb.appendChild(el("tr", null, [el("th", { scope: "row", text: c.country }), td(fmt(c.views), "num"), td(share.toFixed(1) + "%", "num"),
+          el("td", { className: "ds-barcell", "aria-hidden": "true" }, [el("div", { className: "ds-bar", style: "width:" + Math.max(1, c.views / max * 100).toFixed(1) + "%" })])]));
+      });
+      if (r.other_views) gb.appendChild(el("tr", null, [el("th", { scope: "row", text: "All other countries" }), td(fmt(r.other_views), "num"), td((r.other_views / r.total_views * 100).toFixed(1) + "%", "num"), el("td", { className: "ds-barcell" })]));
+      $("ds-geo-note").textContent = "Readers in " + fmt(r.country_count) + " countries viewed DTEIJ articles in this period. Countries with fewer than " + r.suppressed_below + " views, and views that could not be located, are included in “All other countries”.";
+    }
+  }
+
+  function drawChart(monthly) {
+    var wrap = $("ds-chart-wrap");
+    if (!window.Chart) { wrap.hidden = true; root.querySelector(".ds-legend").hidden = true; $("ds-trend-details").open = true; return; }
+    var css = getComputedStyle(root);
+    var c1 = css.getPropertyValue("--ds-series-1").trim(), c2 = css.getPropertyValue("--ds-series-2").trim();
+    var muted = css.getPropertyValue("--ds-muted").trim(), line = css.getPropertyValue("--ds-line").trim(), text = css.getPropertyValue("--ds-text").trim();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var endLabels = {   // direct labels at the line ends, in text ink
+      id: "endLabels",
+      afterDatasetsDraw: function (chart) {
+        if (chart.width < 420) return;
+        var ctx = chart.ctx; ctx.save(); ctx.font = "600 12px " + css.getPropertyValue("--ds-font"); ctx.fillStyle = text; ctx.textBaseline = "middle";
+        var pts = chart.data.datasets.map(function (d, i) { var m = chart.getDatasetMeta(i).data; var p = m[m.length - 1]; return { y: p.y, x: p.x, t: d.label }; });
+        if (pts.length === 2 && Math.abs(pts[0].y - pts[1].y) < 16) { var mid = (pts[0].y + pts[1].y) / 2, up = pts[0].y < pts[1].y ? 0 : 1; pts[up].y = mid - 9; pts[1 - up].y = mid + 9; }
+        pts.forEach(function (p) { ctx.fillText(p.t, p.x + 8, p.y); });
+        ctx.restore();
+      }
+    };
+    new window.Chart($("ds-chart"), {
+      type: "line",
+      data: {
+        labels: monthly.map(function (m) { return monthLabel(m.month); }),
+        datasets: [
+          { label: "Abstract views", data: monthly.map(function (m) { return m.abstract_views; }), borderColor: c1, backgroundColor: c1, borderWidth: 2, pointRadius: 3, pointHoverRadius: 6, pointHitRadius: 14, tension: 0 },
+          { label: "Downloads", data: monthly.map(function (m) { return m.downloads; }), borderColor: c2, backgroundColor: c2, borderWidth: 2, borderDash: [6, 4], pointStyle: "rectRot", pointRadius: 4, pointHoverRadius: 7, pointHitRadius: 14, tension: 0 }
+        ]
+      },
+      options: {
+        maintainAspectRatio: false, animation: reduce ? false : { duration: 400 },
+        layout: { padding: { right: window.innerWidth < 420 ? 4 : 110 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: { backgroundColor: "#ffffff", titleColor: text, bodyColor: text, borderColor: line, borderWidth: 1, padding: 10, usePointStyle: true,
+            callbacks: { label: function (c) { return " " + c.dataset.label + ": " + nf.format(c.parsed.y); } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0, autoSkipPadding: 12 }, border: { color: line } },
+          y: { beginAtZero: true, grid: { color: line }, border: { display: false }, ticks: { color: muted, callback: function (v) { return nf.format(v); } } }
+        }
+      },
+      plugins: [endLabels]
+    });
+  }
+
+  function fail() {
+    $("ds-main").hidden = true;
+    $("ds-updated").textContent = "";
+    notice("Journal statistics are temporarily unavailable. Please try again later.");
+    var a = el("a", { href: "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/archive", text: "Browse the journal archive" });
+    $("ds-notice").appendChild(document.createTextNode(" ")); $("ds-notice").appendChild(a);
+  }
+
+  function useSample() {
+    try { render(JSON.parse($("ds-sample").textContent), true); } catch (e) { fail(); }
+  }
+
+  function start() {
+    if (!window.fetch) { PREVIEW ? useSample() : fail(); return; }
+    fetch(STATS_URL, { cache: "no-cache", credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (s) {
+        if (!s || s.schema_version !== "1.0" || !s.usage || !s.usage.monthly) throw new Error("unexpected format");
+        render(s, false);
+      })
+      .catch(function () { PREVIEW ? useSample() : fail(); });
+  }
+
+  // Chart.js loads with "defer"; wait for it so the chart can be drawn.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+</div>
+</body>
+</html>

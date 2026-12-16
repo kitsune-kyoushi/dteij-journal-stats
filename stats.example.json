@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-09T06:47:00Z",
+  "journal": {
+    "name": "Design and Technology Education: An International Journal",
+    "abbreviation": "DTEIJ",
+    "url": "http://127.0.0.1:8765/DesignTechnologyEducation",
+    "platform": "OJS 3.4"
+  },
+  "period": {
+    "window_start": "2025-12-01",
+    "window_end": "2026-11-30",
+    "window_label": "December 2025 to November 2026",
+    "last_complete_month": "2026-11",
+    "lag_days": 2
+  },
+  "usage": {
+    "monthly": [
+      {
+        "month": "2025-12",
+        "abstract_views": 3380,
+        "downloads": 2244,
+        "homepage_views": 896
+      },
+      {
+        "month": "2026-01",
+        "abstract_views": 4316,
+        "downloads": 3388,
+        "homepage_views": 1114
+      },
+      {
+        "month": "2026-02",
+        "abstract_views": 5246,
+        "downloads": 3297,
+        "homepage_views": 1310
+      },
+      {
+        "month": "2026-03",
+        "abstract_views": 5403,
+        "downloads": 3143,
+        "homepage_views": 1512
+      },
+      {
+        "month": "2026-04",
+        "abstract_views": 5533,
+        "downloads": 2772,
+        "homepage_views": 1264
+      },
+      {
+        "month": "2026-05",
+        "abstract_views": 5247,
+        "downloads": 2784,
+        "homepage_views": 1156
+      },
+      {
+        "month": "2026-06",
+        "abstract_views": 5644,
+        "downloads": 3195,
+        "homepage_views": 1383
+      },
+      {
+        "month": "2026-07",
+        "abstract_views": 3363,
+        "downloads": 2217,
+        "homepage_views": 987
+      },
+      {
+        "month": "2026-08",
+        "abstract_views": 3972,
+        "downloads": 2241,
+        "homepage_views": 958
+      },
+      {
+        "month": "2026-09",
+        "abstract_views": 4720,
+        "downloads": 3153,
+        "homepage_views": 1527
+      },
+      {
+        "month": "2026-10",
+        "abstract_views": 5307,
+        "downloads": 3207,
+        "homepage_views": 1515
+      },
+      {
+        "month": "2026-11",
+        "abstract_views": 4701,
+        "downloads": 2990,
+        "homepage_views": 1399
+      }
+    ],
+    "totals_12m": {
+      "abstract_views": 56832,
+      "downloads": 34631,
+      "homepage_views": 15021
+    },
+    "totals_prev_12m": {
+      "abstract_views": 50716,
+      "downloads": 31873,
+      "homepage_views": 13028
+    },
+    "totals_since": {
+      "since": "2023-01-01",
+      "abstract_views": 189685,
+      "downloads": 119696
+    }
+  },
+  "top_articles": {
+    "last_12_months": [
+      {
+        "id": 3100,
+        "title": "Sample: Designerly thinking in primary classrooms & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3100",
+        "abstract_views": 890,
+        "downloads": 795,
+        "total": 1685,
+        "rank": 1
+      },
+      {
+        "id": 3101,
+        "title": "Sample: Assessing iterative prototyping & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3101",
+        "abstract_views": 499,
+        "downloads": 398,
+        "total": 897,
+        "rank": 2
+      },
+      {
+        "id": 3104,
+        "title": "Sample: Making and tinkering in early years settings & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3104",
+        "abstract_views": 386,
+        "downloads": 268,
+        "total": 654,
+        "rank": 3
+      },
+      {
+        "id": 3102,
+        "title": "Sample: Teacher identity in design and technology & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3102",
+        "abstract_views": 243,
+        "downloads": 202,
+        "total": 445,
+        "rank": 4
+      },
+      {
+        "id": 3103,
+        "title": "Sample: Sustainability in the D&T curriculum & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3103",
+        "abstract_views": 216,
+        "downloads": 125,
+        "total": 341,
+        "rank": 5
+      },
+      {
+        "id": 3109,
+        "title": "Sample: Comparative judgement for design portfolios & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3109",
+        "abstract_views": 201,
+        "downloads": 125,
+        "total": 326,
+        "rank": 6
+      },
+      {
+        "id": 3108,
+        "title": "Sample: Student agency in design projects & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3108",
+        "abstract_views": 189,
+        "downloads": 109,
+        "total": 298,
+        "rank": 7
+      },
+      {
+        "id": 3106,
+        "title": "Sample: Computational thinking through physical computing & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3106",
+        "abstract_views": 150,
+        "downloads": 91,
+        "total": 241,
+        "rank": 8
+      },
+      {
+        "id": 3105,
+        "title": "Sample: Engineering design pedagogy in secondary schools & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3105",
+        "abstract_views": 137,
+        "downloads": 72,
+        "total": 209,
+        "rank": 9
+      },
+      {
+        "id": 3107,
+        "title": "Sample: Craft knowledge and tacit learning & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3107",
+        "abstract_views": 133,
+        "downloads": 57,
+        "total": 190,
+        "rank": 10
+      }
+    ],
+    "since": "2023-01-01",
+    "since_start": [
+      {
+        "id": 3101,
+        "title": "Sample: Assessing iterative prototyping & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3101",
+        "abstract_views": 2306,
+        "downloads": 1970,
+        "total": 4276,
+        "rank": 1
+      },
+      {
+        "id": 3104,
+        "title": "Sample: Making and tinkering in early years settings & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3104",
+        "abstract_views": 1760,
+        "downloads": 1449,
+        "total": 3209,
+        "rank": 2
+      },
+      {
+        "id": 3100,
+        "title": "Sample: Designerly thinking in primary classrooms & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3100",
+        "abstract_views": 1694,
+        "downloads": 1198,
+        "total": 2892,
+        "rank": 3
+      },
+      {
+        "id": 3102,
+        "title": "Sample: Teacher identity in design and technology & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3102",
+        "abstract_views": 1814,
+        "downloads": 999,
+        "total": 2813,
+        "rank": 4
+      },
+      {
+        "id": 3103,
+        "title": "Sample: Sustainability in the D&T curriculum & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3103",
+        "abstract_views": 1534,
+        "downloads": 637,
+        "total": 2171,
+        "rank": 5
+      },
+      {
+        "id": 3107,
+        "title": "Sample: Craft knowledge and tacit learning & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3107",
+        "abstract_views": 1195,
+        "downloads": 670,
+        "total": 1865,
+        "rank": 6
+      },
+      {
+        "id": 3106,
+        "title": "Sample: Computational thinking through physical computing & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3106",
+        "abstract_views": 1139,
+        "downloads": 708,
+        "total": 1847,
+        "rank": 7
+      },
+      {
+        "id": 3105,
+        "title": "Sample: Engineering design pedagogy in secondary schools & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3105",
+        "abstract_views": 967,
+        "downloads": 438,
+        "total": 1405,
+        "rank": 8
+      },
+      {
+        "id": 3109,
+        "title": "Sample: Comparative judgement for design portfolios & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3109",
+        "abstract_views": 812,
+        "downloads": 562,
+        "total": 1374,
+        "rank": 9
+      },
+      {
+        "id": 3108,
+        "title": "Sample: Student agency in design projects & practice",
+        "authors": "Sample Author et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3108",
+        "abstract_views": 507,
+        "downloads": 234,
+        "total": 741,
+        "rank": 10
+      }
+    ]
+  },
+  "top_issues": {
+    "last_12_months": [
+      {
+        "id": 200,
+        "label": "Vol. 31 No. 3 (2026)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/200",
+        "toc_views": 900,
+        "galley_downloads": 90,
+        "total": 990
+      },
+      {
+        "id": 199,
+        "label": "Vol. 31 No. 2 (2026)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/199",
+        "toc_views": 692,
+        "galley_downloads": 69,
+        "total": 761
+      },
+      {
+        "id": 198,
+        "label": "Vol. 31 No. 1 (2026)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/198",
+        "toc_views": 562,
+        "galley_downloads": 56,
+        "total": 618
+      },
+      {
+        "id": 197,
+        "label": "Vol. 30 No. 3 (2025)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/197",
+        "toc_views": 473,
+        "galley_downloads": 47,
+        "total": 520
+      },
+      {
+        "id": 196,
+        "label": "Vol. 30 No. 2 (2025)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/196",
+        "toc_views": 409,
+        "galley_downloads": 40,
+        "total": 449
+      },
+      {
+        "id": 195,
+        "label": "Vol. 30 No. 1 (2025)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/195",
+        "toc_views": 360,
+        "galley_downloads": 36,
+        "total": 396
+      },
+      {
+        "id": 194,
+        "label": "Vol. 29 No. 3 (2024)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/194",
+        "toc_views": 321,
+        "galley_downloads": 32,
+        "total": 353
+      },
+      {
+        "id": 193,
+        "label": "Vol. 29 No. 2 (2024)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/193",
+        "toc_views": 290,
+        "galley_downloads": 29,
+        "total": 319
+      },
+      {
+        "id": 192,
+        "label": "Vol. 29 No. 1 (2024)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/192",
+        "toc_views": 264,
+        "galley_downloads": 26,
+        "total": 290
+      },
+      {
+        "id": 191,
+        "label": "Vol. 28 No. 3 (2023)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/191",
+        "toc_views": 243,
+        "galley_downloads": 24,
+        "total": 267
+      }
+    ]
+  },
+  "editorial": {
+    "window": {
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "label": "Submissions received in 2025",
+      "basis": "submission date"
+    },
+    "submissions_received": 54,
+    "submissions_received_last_12m": 57,
+    "accepted": 20,
+    "declined": 27,
+    "desk_rejected": 17,
+    "acceptance_rate": 0.43,
+    "ojs_p80_days_first_decision": 19,
+    "ojs_p80_days_to_acceptance": 214,
+    "median_days_first_decision": 79,
+    "n_first_decision": 54,
+    "median_days_to_acceptance": 168,
+    "n_acceptance": 19
+  },
+  "readership": {
+    "available": true,
+    "countries": [
+      {
+        "country": "United Kingdom",
+        "views": 9100
+      },
+      {
+        "country": "United States",
+        "views": 4300
+      },
+      {
+        "country": "Australia",
+        "views": 1900
+      },
+      {
+        "country": "India",
+        "views": 1700
+      },
+      {
+        "country": "South Africa",
+        "views": 1250
+      },
+      {
+        "country": "Canada",
+        "views": 980
+      },
+      {
+        "country": "Ireland",
+        "views": 760
+      },
+      {
+        "country": "Nigeria",
+        "views": 640
+      },
+      {
+        "country": "Sweden",
+        "views": 590
+      },
+      {
+        "country": "New Zealand",
+        "views": 520
+      }
+    ],
+    "other_views": 1933,
+    "total_views": 23673,
+    "country_count": 16,
+    "suppressed_below": 5
+  },
+  "notes": [
+    "Usage counts are total (not unique) views compiled nightly by OJS, with bots and double-clicks removed.",
+    "Days to first decision counts author-facing decisions (accept, revisions, decline); sending a manuscript to review is not counted as a decision.",
+    "ojs_p80_* fields are OJS's own figures: the number of days within which 80% of submissions received that decision."
+  ]
+}
