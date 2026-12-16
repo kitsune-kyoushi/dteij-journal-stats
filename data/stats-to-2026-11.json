@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-16T09:59:23Z",
+  "generated_at": "2026-12-16T10:22:56Z",
   "journal": {
     "name": "Design and Technology Education: An International Journal",
     "abbreviation": "DTEIJ",
@@ -14,6 +14,7 @@
     "last_complete_month": "2026-11",
     "lag_days": 2
   },
+  "page_url": "https://kitsune-kyoushi.github.io/dteij-journal-stats/",
   "usage": {
     "monthly": [
       {
@@ -316,7 +317,7 @@
     "last_12_months": [
       {
         "id": 296,
-        "label": "Vol. 31 No. 2 (2026): Design and Technology Education: An International Journal",
+        "label": "Vol. 31 No. 2 (2026)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/296",
         "toc_views": 2520,
         "galley_downloads": 600,
@@ -324,7 +325,7 @@
       },
       {
         "id": 287,
-        "label": "Vol. 31 No. 1 (2026): Design and Technology Education: An International Journal",
+        "label": "Vol. 31 No. 1 (2026)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/287",
         "toc_views": 2115,
         "galley_downloads": 509,
@@ -332,7 +333,7 @@
       },
       {
         "id": 277,
-        "label": "Vol. 30 No. 3 (2025): Design and Technology Education: An International Journal",
+        "label": "Vol. 30 No. 3 (2025)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/277",
         "toc_views": 1694,
         "galley_downloads": 745,
@@ -340,7 +341,7 @@
       },
       {
         "id": 256,
-        "label": "Vol. 30 No. 1 (2025): Design and Technology Education:An International Journal",
+        "label": "Vol. 30 No. 1 (2025)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/256",
         "toc_views": 687,
         "galley_downloads": 409,
@@ -348,7 +349,7 @@
       },
       {
         "id": 268,
-        "label": "Vol. 30 No. 2 (2025): Design and Technology Education: An International Journal",
+        "label": "Vol. 30 No. 2 (2025)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/268",
         "toc_views": 633,
         "galley_downloads": 205,
@@ -356,7 +357,7 @@
       },
       {
         "id": 122,
-        "label": "Vol. 23 No. 1 (2018): Design and Technology Education: An International Journal",
+        "label": "Vol. 23 No. 1 (2018)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/122",
         "toc_views": 179,
         "galley_downloads": 440,
@@ -364,7 +365,7 @@
       },
       {
         "id": 193,
-        "label": "Vol. 29 No. 3 (2024): Design and Technology Education: An International Journal",
+        "label": "Vol. 29 No. 3 (2024)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/193",
         "toc_views": 411,
         "galley_downloads": 111,
@@ -372,7 +373,7 @@
       },
       {
         "id": 106,
-        "label": "Vol. 28 No. 1 (2023): Design and Technology Education: An International Journal",
+        "label": "Vol. 28 No. 1 (2023)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/106",
         "toc_views": 276,
         "galley_downloads": 244,
@@ -380,7 +381,7 @@
       },
       {
         "id": 188,
-        "label": "Vol. 29 No. 2 (2024): Design and Technology Education: An International Journal",
+        "label": "Vol. 29 No. 2 (2024)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/188",
         "toc_views": 367,
         "galley_downloads": 136,
@@ -388,7 +389,7 @@
       },
       {
         "id": 117,
-        "label": "Vol. 25 No. 2 (2020): Design and Technology Education: An International Journal",
+        "label": "Vol. 25 No. 2 (2020)",
         "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/117",
         "toc_views": 216,
         "galley_downloads": 228,
@@ -397,24 +398,15 @@
     ]
   },
   "editorial": {
+    "published": false,
     "window": {
       "start": "2025-01-01",
       "end": "2025-12-31",
       "label": "Submissions received in 2025",
       "basis": "submission date"
     },
-    "submissions_received": 54,
-    "submissions_received_last_12m": 194,
-    "accepted": 18,
-    "declined": 27,
-    "desk_rejected": 16,
-    "acceptance_rate": 0.31,
-    "ojs_p80_days_first_decision": 29,
-    "ojs_p80_days_to_acceptance": 107,
-    "median_days_first_decision": 34,
-    "n_first_decision": 42,
-    "median_days_to_acceptance": 89,
-    "n_acceptance": 26
+    "submissions_received": null,
+    "acceptance_rate": null
   },
   "readership": {
     "available": true,
@@ -460,13 +452,14 @@
         "views": 9282
       }
     ],
-    "other_views": 119400,
-    "total_views": 422794,
-    "country_count": 100,
+    "other_views": 122876,
+    "total_views": 426270,
+    "country_count": 211,
     "suppressed_below": 5
   },
   "notes": [
-    "Usage counts are total (not unique) views compiled nightly by OJS, with bots and double-clicks removed.",
+    "Usage counts are total (not unique) views compiled nightly by OJS, with known bots and double-clicks removed.",
+    "OJS's bot list does not catch all automated traffic; usage and country figures include some.",
     "Days to first decision counts author-facing decisions (accept, revisions, decline); sending a manuscript to review is not counted as a decision.",
     "ojs_p80_* fields are OJS's own figures: the number of days within which 80% of submissions received that decision."
   ]
