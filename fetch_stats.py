@@ -423,6 +423,10 @@ def render_snippet(s: dict) -> str:
            (f'<p style="font-size:1rem;margin:0 0 .6rem;"><a href="{e(s["page_url"])}" style="color:#006798;'
             f'font-weight:700;">Open the interactive version of this page</a> (updated daily, with charts).</p>'
             if s.get("page_url") else ''),
+           f'<p style="margin:0 0 .6rem;">Submission volumes, decision times and acceptance rates are on the '
+           f'<a style="color:#006798;" href="{e(s["journal"]["url"])}/submission-statistics">Submission Statistics</a> page. '
+           f'Citation indicators (Scopus, SCImago and OpenAlex) are on the '
+           f'<a style="color:#006798;" href="{e(s["journal"]["url"])}/metrics">Journal Metrics</a> page.</p>',
            f'<p style="font-size:.9rem;color:{muted};">Figures for the 12 complete months '
            f'{e(per["window_label"])}. Last updated {e(s["generated_at"][:10])}.</p>',
            f'<h2 {h2}>Readership</h2><div>',

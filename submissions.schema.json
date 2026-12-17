@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DTEIJ public submission statistics",
+  "description": "Aggregated submission, decision and timing statistics produced daily by fetch_submissions.py from the OJS 3.4 API. Contains no personal data, no titles and no credentials.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "journal", "period", "volume", "countries", "cohort", "workload"],
+  "additionalProperties": false,
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "countOrNull": { "type": ["integer", "null"], "minimum": 0 },
+    "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" }
+  },
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "generated_at": { "type": "string" },
+    "journal": { "type": "object", "required": ["name", "url"] },
+    "page_url": { "type": "string" },
+    "stats_url": { "type": "string" },
+    "period": {
+      "type": "object",
+      "required": ["window_start", "window_end", "window_label", "last_complete_month"],
+      "properties": {
+        "window_start": { "$ref": "#/$defs/date" },
+        "window_end": { "$ref": "#/$defs/date" },
+        "window_label": { "type": "string" },
+        "last_complete_month": { "$ref": "#/$defs/month" }
+      }
+    },
+    "volume": {
+      "type": "object",
+      "required": ["monthly", "annual", "last_12m", "prev_12m"],
+      "properties": {
+        "monthly": {
+          "type": "array", "minItems": 24, "maxItems": 24,
+          "items": { "type": "object", "required": ["month", "received"], "additionalProperties": false,
+                     "properties": { "month": { "$ref": "#/$defs/month" }, "received": { "$ref": "#/$defs/count" } } }
+        },
+        "annual": {
+          "type": "array",
+          "items": { "type": "object", "required": ["year", "received", "partial"], "additionalProperties": false,
+                     "properties": { "year": { "type": "integer" }, "received": { "$ref": "#/$defs/count" }, "partial": { "type": "boolean" } } }
+        },
+        "last_12m": { "$ref": "#/$defs/count" },
+        "prev_12m": { "$ref": "#/$defs/count" }
+      }
+    },
+    "countries": {
+      "type": "object",
+      "required": ["items", "other", "unknown", "total", "country_count", "suppressed_below"],
+      "properties": {
+        "window": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "type": "object", "required": ["country", "submissions"], "additionalProperties": false,
+                     "properties": { "country": { "type": "string" }, "submissions": { "$ref": "#/$defs/count" } } }
+        },
+        "other": { "$ref": "#/$defs/count" },
+        "unknown": { "$ref": "#/$defs/count" },
+        "total": { "$ref": "#/$defs/count" },
+        "country_count": { "$ref": "#/$defs/count" },
+        "suppressed_below": { "$ref": "#/$defs/count" }
+      }
+    },
+    "cohort": {
+      "type": "object",
+      "required": ["start", "end", "label", "received", "outcomes", "decided", "acceptance_rate", "desk_rejection_rate", "timing"],
+      "properties": {
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "$ref": "#/$defs/date" },
+        "label": { "type": "string" },
+        "received": { "$ref": "#/$defs/count" },
+        "decided": { "$ref": "#/$defs/count" },
+        "outcomes": {
+          "type": "object",
+          "required": ["accepted", "declined_after_review", "desk_rejected", "declined_other", "open"],
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "acceptance_rate": { "$ref": "#/$defs/rate" },
+        "desk_rejection_rate": { "$ref": "#/$defs/rate" },
+        "timing": {
+          "type": "object",
+          "properties": {
+            "median_days_first_decision": { "$ref": "#/$defs/countOrNull" },
+            "median_days_desk_decision": { "$ref": "#/$defs/countOrNull" },
+            "median_days_decision_after_review": { "$ref": "#/$defs/countOrNull" },
+            "median_days_to_acceptance": { "$ref": "#/$defs/countOrNull" },
+            "median_days_to_publication": { "$ref": "#/$defs/countOrNull" },
+            "pct_first_decision_within_30_days": { "$ref": "#/$defs/rate" }
+          },
+          "additionalProperties": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "workload": {
+      "type": "object",
+      "required": ["open_total", "by_stage"],
+      "properties": {
+        "open_total": { "$ref": "#/$defs/count" },
+        "by_stage": {
+          "type": "array",
+          "items": { "type": "object", "required": ["stage", "count"], "additionalProperties": false,
+                     "properties": { "stage": { "type": "string" }, "count": { "$ref": "#/$defs/count" } } }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

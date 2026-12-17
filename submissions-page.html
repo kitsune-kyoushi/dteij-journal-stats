@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submission Statistics | Design and Technology Education: An International Journal</title>
+<meta name="description" content="Submission volumes, decision times and acceptance rates for Design and Technology Education: An International Journal (DTEIJ), updated daily from the journal's OJS platform.">
+<!-- No cookies, no analytics. The only external request is Chart.js from cdnjs. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+/* ---- Theme: change these to match the journal theme ---------------------- */
+#dteij-stats{
+  --ds-navy:#0a303f;        /* headings, KPI values */
+  --ds-accent:#1b7f86;      /* card rules, country bars */
+  --ds-link:#006798;        /* links (OJS default theme link colour) */
+  --ds-text:#1f2a30;
+  --ds-muted:#5b6770;       /* secondary text: 5.8:1 on white */
+  --ds-line:#dde3e7;
+  --ds-soft:#f3f6f8;
+  --ds-surface:#ffffff;
+  --ds-series-1:#008c99;    /* chart: abstract views (validated pair, CVD-safe) */
+  --ds-series-2:#b4541a;    /* chart: downloads */
+  --ds-notice-bg:#fdf6e7; --ds-notice-ink:#6b4500; --ds-notice-line:#e2c27d;
+  --ds-font:Lato,"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ds-radius:6px;
+}
+/* -------------------------------------------------------------------------- */
+#dteij-stats{font-family:var(--ds-font);color:var(--ds-text);line-height:1.55;max-width:980px;margin:0 auto;padding:16px}
+#dteij-stats *{box-sizing:border-box}
+#dteij-stats a{color:var(--ds-link);text-underline-offset:2px}
+#dteij-stats a:focus-visible,#dteij-stats button:focus-visible,#dteij-stats summary:focus-visible,#dteij-stats [tabindex]:focus-visible{outline:3px solid var(--ds-link);outline-offset:2px}
+#dteij-stats h1{font-size:1.6rem;font-weight:900;color:var(--ds-navy);margin:0 0 .25rem;line-height:1.25}
+#dteij-stats h2{font-size:1.3rem;font-weight:900;color:var(--ds-navy);margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:3px solid var(--ds-navy);line-height:1.3}
+#dteij-stats h3{font-size:1rem;font-weight:700;color:var(--ds-navy);margin:1.2rem 0 .4rem}
+#dteij-stats p{margin:.4rem 0 .8rem}
+#dteij-stats .ds-sub{color:var(--ds-muted);margin:0 0 .4rem}
+#dteij-stats .ds-meta{font-size:.88rem;color:var(--ds-muted)}
+#dteij-stats .ds-small{font-size:.85rem;color:var(--ds-muted)}
+#dteij-stats .ds-notice{background:var(--ds-notice-bg);color:var(--ds-notice-ink);border:1px solid var(--ds-notice-line);border-left-width:5px;border-radius:var(--ds-radius);padding:10px 14px;margin:1rem 0}
+#dteij-stats .ds-notice[hidden]{display:none}
+#dteij-stats .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:.8rem 0;padding:0;list-style:none}
+#dteij-stats .ds-card{background:var(--ds-surface);border:1px solid var(--ds-line);border-top:4px solid var(--ds-accent);border-radius:var(--ds-radius);padding:12px 14px}
+#dteij-stats .ds-card.ds-key{border-top-color:var(--ds-navy)}
+#dteij-stats .ds-label{font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ds-muted);margin:0}
+#dteij-stats .ds-value{font-size:1.9rem;font-weight:900;color:var(--ds-navy);line-height:1.15;margin:.2rem 0;font-variant-numeric:tabular-nums}
+#dteij-stats .ds-note{font-size:.8rem;color:var(--ds-muted);margin:0}
+#dteij-stats figure{margin:.6rem 0;border:1px solid var(--ds-line);border-radius:var(--ds-radius);padding:12px;background:var(--ds-surface)}
+#dteij-stats figcaption{font-weight:700;color:var(--ds-navy);font-size:.95rem;margin:0 0 .5rem}
+#dteij-stats .ds-chart{position:relative;height:280px}
+#dteij-stats .ds-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 .4rem;padding:0;list-style:none;font-size:.85rem;color:var(--ds-text)}
+#dteij-stats .ds-legend span[aria-hidden]{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+#dteij-stats .ds-legend .ds-l2 span[aria-hidden]{border-top-style:dashed}
+#dteij-stats details{margin:.5rem 0}
+#dteij-stats summary{cursor:pointer;color:var(--ds-link);font-size:.9rem;min-height:32px;padding:4px 0}
+#dteij-stats .ds-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#dteij-stats table{border-collapse:collapse;width:100%;font-size:.88rem}
+#dteij-stats caption{text-align:left;color:var(--ds-muted);font-size:.85rem;padding:0 0 .4rem}
+#dteij-stats th,#dteij-stats td{padding:7px 8px;border-bottom:1px solid var(--ds-line);text-align:left;vertical-align:top}
+#dteij-stats th{color:var(--ds-navy);background:var(--ds-soft);font-weight:700}
+#dteij-stats .num{text-align:right;font-variant-numeric:tabular-nums}
+#dteij-stats td.num{white-space:nowrap}
+#dteij-stats tbody th{background:transparent;font-weight:600;color:var(--ds-text)}
+#dteij-stats .ds-authors{display:block;color:var(--ds-muted);font-size:.8rem}
+#dteij-stats .ds-toggle{display:inline-flex;border:1px solid var(--ds-line);border-radius:999px;padding:3px;margin:0 0 .6rem;gap:2px;background:var(--ds-soft)}
+#dteij-stats .ds-toggle button{font:inherit;font-size:.85rem;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:transparent;color:var(--ds-text);cursor:pointer}
+#dteij-stats .ds-toggle button[aria-pressed="true"]{background:var(--ds-navy);color:#fff;font-weight:700}
+#dteij-stats .ds-bar{height:10px;border-radius:0 4px 4px 0;background:var(--ds-accent);min-width:2px}
+#dteij-stats .ds-barcell{width:38%}
+#dteij-stats dl{margin:.4rem 0}
+#dteij-stats dt{font-weight:700;color:var(--ds-navy);margin-top:.6rem}
+#dteij-stats dd{margin:.1rem 0 0}
+#dteij-stats .ds-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#dteij-stats [data-loading] .ds-value{color:var(--ds-line)}
+@media (min-width:700px){#dteij-stats{padding:24px}#dteij-stats h1{font-size:1.9rem}#dteij-stats .ds-chart{height:320px}}
+@media (max-width:520px){#dteij-stats{padding:12px}#dteij-stats .ds-barcell{display:none}#dteij-stats .ds-value{font-size:1.6rem}#dteij-stats table{font-size:.82rem}#dteij-stats th,#dteij-stats td{padding:6px 5px}#dteij-stats .ds-grid{grid-template-columns:1fr 1fr}}
+@media (forced-colors:active){#dteij-stats .ds-bar{background:CanvasText}#dteij-stats .ds-card{border-top-color:CanvasText}}
+@media print{#dteij-stats .ds-toggle,#dteij-stats summary{display:none}#dteij-stats details>*{display:block}}
+</style>
+</head>
+<body>
+<div id="dteij-stats"
+     data-stats-url="submissions.json"
+     data-preview="on"
+     data-stale-days="3">
+
+<header>
+  <h1>Submission statistics</h1>
+  <p class="ds-sub">How many manuscripts <em>Design and Technology Education: An International Journal</em> (DTEIJ) receives, where they come from, and how long decisions take.</p>
+  <p class="ds-meta" id="ds-updated" aria-live="polite">Loading the latest figures…</p>
+  <p class="ds-small" id="ds-links"></p>
+  <div class="ds-notice" id="ds-notice" role="status" hidden></div>
+</header>
+
+<main id="ds-main" data-loading>
+  <section aria-labelledby="ds-h-head">
+    <h2 id="ds-h-head" class="ds-sr">Headline figures</h2>
+    <ul class="ds-grid" id="ds-kpis">
+      <li class="ds-card ds-key"><p class="ds-label">Manuscripts received</p><p class="ds-value">–</p><p class="ds-note">last 12 months</p></li>
+      <li class="ds-card ds-key"><p class="ds-label">Under consideration</p><p class="ds-value">–</p><p class="ds-note">&nbsp;</p></li>
+      <li class="ds-card"><p class="ds-label">Acceptance rate</p><p class="ds-value">–</p><p class="ds-note">&nbsp;</p></li>
+      <li class="ds-card"><p class="ds-label">Median days to first decision</p><p class="ds-value">–</p><p class="ds-note">&nbsp;</p></li>
+      <li class="ds-card"><p class="ds-label">Countries</p><p class="ds-value">–</p><p class="ds-note">&nbsp;</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="ds-h-vol">
+    <h2 id="ds-h-vol">Manuscripts received</h2>
+    <figure>
+      <figcaption id="ds-vol-cap">Manuscripts received per month, last 24 complete months</figcaption>
+      <div class="ds-chart" id="ds-chart-wrap"><canvas id="ds-chart" role="img" aria-labelledby="ds-vol-cap" aria-describedby="ds-vol-desc"></canvas></div>
+      <p class="ds-sr" id="ds-vol-desc"></p>
+      <details id="ds-vol-details">
+        <summary>Show the data as a table</summary>
+        <div class="ds-scroll" role="region" aria-label="Monthly submissions table" tabindex="0">
+          <table>
+            <caption>Manuscripts received per month</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col" class="num">Received</th></tr></thead>
+            <tbody id="ds-vol-table"></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+    <div class="ds-scroll" role="region" aria-label="Annual submissions" tabindex="0">
+      <table>
+        <caption>Manuscripts received per year</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">Received</th></tr></thead>
+        <tbody id="ds-year-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="ds-h-dec">
+    <h2 id="ds-h-dec">Decisions and timing</h2>
+    <p id="ds-cohort" class="ds-sub"></p>
+    <ul class="ds-grid" id="ds-timing"></ul>
+    <div class="ds-scroll" role="region" aria-label="Outcomes" tabindex="0">
+      <table>
+        <caption id="ds-out-cap">Outcomes</caption>
+        <thead><tr><th scope="col">Outcome</th><th scope="col" class="num">Manuscripts</th><th scope="col" class="num">Share</th><th scope="col" class="ds-barcell"><span class="ds-sr">Bar</span></th></tr></thead>
+        <tbody id="ds-out-table"></tbody>
+      </table>
+    </div>
+    <details>
+      <summary>How these figures are calculated</summary>
+      <dl>
+        <dt>Cohort</dt><dd>Decision figures follow every manuscript first submitted in the stated period through to its latest decision. A completed year is used so that most manuscripts have reached a decision; manuscripts still under consideration are shown separately.</dd>
+        <dt>Acceptance and desk rejection rates</dt><dd>Shares of manuscripts in the cohort that have a final decision.</dd>
+        <dt>First decision</dt><dd>The first decision sent to authors: accept, revisions or decline. Sending a manuscript out for peer review is not counted as a decision.</dd>
+        <dt>Decision after review</dt><dd>For manuscripts sent for review, the first decision made after the reviews, counted from first submission.</dd>
+        <dt>Acceptance and publication</dt><dd>Counted from first submission, so they include time spent by authors on revisions.</dd>
+        <dt>Medians</dt><dd>Half of manuscripts took less time and half took more. Medians are used because a few unusually long cases would distort an average.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section aria-labelledby="ds-h-now">
+    <h2 id="ds-h-now">Manuscripts in progress</h2>
+    <div class="ds-scroll" role="region" aria-labelledby="ds-h-now" tabindex="0">
+      <table>
+        <caption>Manuscripts under consideration today, by stage</caption>
+        <thead><tr><th scope="col">Stage</th><th scope="col" class="num">Manuscripts</th></tr></thead>
+        <tbody id="ds-stage-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="ds-h-geo" id="ds-geo-section">
+    <h2 id="ds-h-geo">Where submissions come from</h2>
+    <div class="ds-scroll" role="region" aria-labelledby="ds-h-geo" tabindex="0">
+      <table>
+        <caption>Country of the corresponding author, last 12 months</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col" class="num">Manuscripts</th><th scope="col" class="num">Share</th><th scope="col" class="ds-barcell"><span class="ds-sr">Bar</span></th></tr></thead>
+        <tbody id="ds-geo-table"></tbody>
+      </table>
+    </div>
+    <p class="ds-small" id="ds-geo-note"></p>
+  </section>
+
+  <section aria-labelledby="ds-h-about">
+    <h2 id="ds-h-about">About these statistics</h2>
+    <ul>
+      <li><strong>Source.</strong> The journal's Open Journal Systems (OJS 3.4) records, refreshed automatically every day. Only complete months are shown.</li>
+      <li><strong>What is counted.</strong> Manuscripts, by the date they were first submitted. Incomplete submissions are excluded, as are archive items migrated to OJS in 2023.</li>
+      <li><strong>Outcomes.</strong> The latest decision on record. A decline that was later reversed counts as still under consideration.</li>
+      <li><strong>Countries.</strong> The country entered for the corresponding author. Countries with very few manuscripts are grouped together.</li>
+      <li><strong>Privacy.</strong> Only totals are published. No titles, names or details of individual manuscripts, authors, reviewers or editors appear on this page, and it sets no cookies.</li>
+    </ul>
+  </section>
+</main>
+
+<noscript><p class="ds-notice">This page needs JavaScript to display live statistics. A text version is available on the journal website.</p></noscript>
+
+<!-- Sample data: shown only when data-preview="on" AND submissions.json cannot be loaded. -->
+<script type="application/json" id="ds-sample">{"schema_version":"1.0","generated_at":"2026-12-17T11:54:53Z","journal":{"name":"Design and Technology Education: An International Journal","abbreviation":"DTEIJ","url":"http://127.0.0.1:8765/DesignTechnologyEducation","platform":"OJS 3.4"},"page_url":"https://kitsune-kyoushi.github.io/dteij-journal-stats/submissions.html","stats_url":"https://kitsune-kyoushi.github.io/dteij-journal-stats/","period":{"window_start":"2025-12-01","window_end":"2026-11-30","window_label":"December 2025 to November 2026","last_complete_month":"2026-11"},"volume":{"monthly":[{"month":"2024-12","received":6},{"month":"2025-01","received":5},{"month":"2025-02","received":3},{"month":"2025-03","received":6},{"month":"2025-04","received":3},{"month":"2025-05","received":4},{"month":"2025-06","received":5},{"month":"2025-07","received":6},{"month":"2025-08","received":4},{"month":"2025-09","received":5},{"month":"2025-10","received":4},{"month":"2025-11","received":4},{"month":"2025-12","received":5},{"month":"2026-01","received":14},{"month":"2026-02","received":13},{"month":"2026-03","received":18},{"month":"2026-04","received":13},{"month":"2026-05","received":16},{"month":"2026-06","received":17},{"month":"2026-07","received":16},{"month":"2026-08","received":16},{"month":"2026-09","received":17},{"month":"2026-10","received":19},{"month":"2026-11","received":14}],"annual":[{"year":2024,"received":56,"partial":false},{"year":2025,"received":54,"partial":false},{"year":2026,"received":173,"partial":true}],"last_12m":178,"prev_12m":55},"countries":{"window":"last 12 months","items":[{"country":"United Kingdom","submissions":20},{"country":"Nigeria","submissions":16},{"country":"Kazakhstan","submissions":14},{"country":"United States","submissions":14},{"country":"Ireland","submissions":13},{"country":"New Zealand","submissions":11},{"country":"Sweden","submissions":11},{"country":"China","submissions":10},{"country":"Malaysia","submissions":10},{"country":"Australia","submissions":9},{"country":"Ghana","submissions":9},{"country":"Finland","submissions":8},{"country":"Philippines","submissions":8},{"country":"India","submissions":7},{"country":"Türkiye","submissions":7}],"other":11,"unknown":4,"total":178,"country_count":17,"suppressed_below":3},"cohort":{"start":"2025-01-01","end":"2025-12-31","label":"Manuscripts submitted in 2025","received":54,"outcomes":{"desk_rejected":16,"declined_after_review":12,"declined_other":0,"accepted":26,"open":0},"decided":54,"acceptance_rate":0.481,"desk_rejection_rate":0.296,"timing":{"median_days_first_decision":78,"n_first_decision":54,"median_days_desk_decision":19,"n_desk_decision":16,"median_days_decision_after_review":103,"n_decision_after_review":38,"median_days_to_acceptance":152,"n_acceptance":26,"median_days_to_publication":270,"n_publication":26,"pct_first_decision_within_30_days":0.296}},"workload":{"open_total":76,"by_stage":[{"stage":"Initial assessment","count":3},{"stage":"Peer review","count":41},{"stage":"Copyediting","count":32},{"stage":"Production","count":0}]},"notes":["Counts are manuscripts, by date first submitted. Incomplete submissions are excluded.","Outcome is the latest decision on record; a reverted decline counts as still open.","Acceptance and desk-rejection rates are shares of manuscripts in the cohort with a final decision.","First decision = first decision sent to authors (accept, revisions or decline); sending to review is not counted.","Country is that of the corresponding author as entered in OJS."]}</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"
+        integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"
+        crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("dteij-stats");
+  if (!root || root.getAttribute("data-ds-init")) return;
+  root.setAttribute("data-ds-init", "1");
+  var URL_ = root.getAttribute("data-stats-url") || "submissions.json";
+  var PREVIEW = root.getAttribute("data-preview") === "on";
+  var STALE_DAYS = Number(root.getAttribute("data-stale-days") || 3);
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("en-GB");
+  var fmt = function (n) { return (n === null || n === undefined || isNaN(n)) ? "–" : nf.format(n); };
+  var pct = function (r) { return (r === null || r === undefined) ? "–" : Math.round(r * 100) + "%"; };
+  var monthLabel = function (ym, long) { var p = ym.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, 1)).toLocaleDateString("en-GB", { month: long ? "long" : "short", year: "numeric", timeZone: "UTC" }); };
+  var dateLabel = function (iso) { var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London", timeZoneName: "short" }); };
+  var safeUrl = function (u) { return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : null; };
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === "text") n.textContent = attrs[k]; else if (k === "className") n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (children || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function td(text, cls) { return el("td", { text: text, className: cls || "" }); }
+  function notice(msg) { var n = $("ds-notice"); n.textContent = msg; n.hidden = false; }
+  function setCard(li, label, value, note) { li.querySelector(".ds-label").textContent = label; li.querySelector(".ds-value").textContent = value; li.querySelector(".ds-note").textContent = note; }
+  function card(label, value, note) { return el("li", { className: "ds-card" }, [el("p", { className: "ds-label", text: label }), el("p", { className: "ds-value", text: value }), el("p", { className: "ds-note", text: note })]); }
+  function barRow(label, n, total, max) {
+    var share = total ? n / total * 100 : 0;
+    return el("tr", null, [el("th", { scope: "row", text: label }), td(fmt(n), "num"), td(share.toFixed(1) + "%", "num"),
+      el("td", { className: "ds-barcell", "aria-hidden": "true" }, [el("div", { className: "ds-bar", style: "width:" + Math.max(1, n / (max || 1) * 100).toFixed(1) + "%" })])]);
+  }
+
+  function render(s, isSample) {
+    var v = s.volume, c = s.cohort, t = c.timing, co = s.countries, w = s.workload;
+    $("ds-main").removeAttribute("data-loading");
+    $("ds-updated").textContent = "Last updated " + dateLabel(s.generated_at) + ". Monthly figures run to " + monthLabel(s.period.last_complete_month, true) + ".";
+    var links = $("ds-links"); links.textContent = "";
+    var base = (s.journal && s.journal.url) || "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation";
+    links.appendChild(document.createTextNode("See also: "));
+    links.appendChild(el("a", { href: safeUrl(s.stats_url) || base + "/statistics", text: "readership statistics" }));
+    links.appendChild(document.createTextNode(" · "));
+    links.appendChild(el("a", { href: base + "/metrics", text: "citation metrics" }));
+    if (isSample) notice("Preview: this page is showing built-in sample data because submissions.json could not be loaded.");
+    else { var age = (Date.now() - new Date(s.generated_at).getTime()) / 864e5; if (age > STALE_DAYS) notice("These figures were last refreshed " + Math.floor(age) + " days ago. The daily update may be delayed."); }
+
+    var k = $("ds-kpis").children;
+    var ch = v.prev_12m ? Math.round((v.last_12m - v.prev_12m) / v.prev_12m * 100) : null;
+    setCard(k[0], "Manuscripts received", fmt(v.last_12m), ch === null ? "last 12 months" : "last 12 months; " + (ch >= 0 ? "up " : "down ") + Math.abs(ch) + "% on the previous 12");
+    setCard(k[1], "Under consideration", fmt(w.open_total), "manuscripts in progress today");
+    setCard(k[2], "Acceptance rate", pct(c.acceptance_rate), c.label.replace("Manuscripts", "manuscripts"));
+    setCard(k[3], "Median days to first decision", fmt(t.median_days_first_decision), c.label.replace("Manuscripts", "manuscripts"));
+    setCard(k[4], "Countries", fmt(co.country_count), "of corresponding authors, last 12 months");
+
+    // Volume
+    var vt = $("ds-vol-table"); vt.textContent = "";
+    v.monthly.forEach(function (m) { vt.appendChild(el("tr", null, [el("th", { scope: "row", text: monthLabel(m.month, true) }), td(fmt(m.received), "num")])); });
+    var vals = v.monthly.map(function (m) { return m.received; });
+    $("ds-vol-desc").textContent = "Bar chart of manuscripts received per month, " + monthLabel(v.monthly[0].month, true) + " to " + monthLabel(v.monthly[v.monthly.length - 1].month, true) + ", ranging from " + fmt(Math.min.apply(null, vals)) + " to " + fmt(Math.max.apply(null, vals)) + " a month. Full figures are in the data table.";
+    drawChart(v.monthly);
+    var yt = $("ds-year-table"); yt.textContent = "";
+    v.annual.forEach(function (a) { yt.appendChild(el("tr", null, [el("th", { scope: "row", text: a.year + (a.partial ? " (to date)" : "") }), td(fmt(a.received), "num")])); });
+
+    // Decisions
+    $("ds-cohort").textContent = c.label + ": " + fmt(c.received) + " manuscripts, of which " + fmt(c.decided) + " have a final decision.";
+    var tg = $("ds-timing"); tg.textContent = "";
+    [["Acceptance rate", pct(c.acceptance_rate), "of manuscripts with a final decision"],
+     ["Desk rejection rate", pct(c.desk_rejection_rate), "declined without external review"],
+     ["Median days to first decision", fmt(t.median_days_first_decision), t.pct_first_decision_within_30_days != null ? pct(t.pct_first_decision_within_30_days) + " within 30 days" : ""],
+     ["Median days to desk decision", fmt(t.median_days_desk_decision), "based on " + fmt(t.n_desk_decision) + " manuscripts"],
+     ["Median days to decision after review", fmt(t.median_days_decision_after_review), "based on " + fmt(t.n_decision_after_review) + " manuscripts"],
+     ["Median days to acceptance", fmt(t.median_days_to_acceptance), "based on " + fmt(t.n_acceptance) + " manuscripts"],
+     ["Median days to publication", fmt(t.median_days_to_publication), "based on " + fmt(t.n_publication) + " articles"]
+    ].forEach(function (x) { tg.appendChild(card(x[0], x[1], x[2])); });
+    var o = c.outcomes, ot = $("ds-out-table"); ot.textContent = "";
+    $("ds-out-cap").textContent = "Outcomes, " + c.label.replace("Manuscripts", "manuscripts");
+    var rows = [["Accepted", o.accepted], ["Declined after review", o.declined_after_review], ["Declined without review (desk rejection)", o.desk_rejected], ["Withdrawn or declined, other", o.declined_other], ["Still under consideration", o.open]];
+    var omax = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    rows.forEach(function (r) { if (r[0].indexOf("Withdrawn") === 0 && !r[1]) return; ot.appendChild(barRow(r[0], r[1], c.received, omax)); });
+
+    // Workload
+    var st = $("ds-stage-table"); st.textContent = "";
+    w.by_stage.forEach(function (b) { st.appendChild(el("tr", null, [el("th", { scope: "row", text: b.stage }), td(fmt(b.count), "num")])); });
+    st.appendChild(el("tr", null, [el("th", { scope: "row", text: "Total" }), td(fmt(w.open_total), "num")]));
+
+    // Countries
+    if (!co.items.length) { $("ds-geo-section").hidden = true; }
+    else {
+      var gt = $("ds-geo-table"); gt.textContent = "";
+      var gmax = co.items[0].submissions;
+      co.items.forEach(function (x) { gt.appendChild(barRow(x.country, x.submissions, co.total, gmax)); });
+      if (co.other) gt.appendChild(barRow("All other countries", co.other, co.total, gmax));
+      if (co.unknown) gt.appendChild(barRow("Not recorded", co.unknown, co.total, gmax));
+      $("ds-geo-note").textContent = "Manuscripts came from corresponding authors in " + fmt(co.country_count) + " countries. Countries with fewer than " + co.suppressed_below + " manuscripts are grouped under “All other countries”.";
+    }
+  }
+
+  function drawChart(monthly) {
+    var wrap = $("ds-chart-wrap");
+    if (!window.Chart) { wrap.hidden = true; $("ds-vol-details").open = true; return; }
+    var css = getComputedStyle(root);
+    var c1 = css.getPropertyValue("--ds-series-1").trim(), muted = css.getPropertyValue("--ds-muted").trim(), line = css.getPropertyValue("--ds-line").trim(), text = css.getPropertyValue("--ds-text").trim();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new window.Chart($("ds-chart"), {
+      type: "bar",
+      data: { labels: monthly.map(function (m) { return monthLabel(m.month); }),
+              datasets: [{ label: "Manuscripts received", data: monthly.map(function (m) { return m.received; }), backgroundColor: c1, borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "bottom", maxBarThickness: 28 }] },
+      options: {
+        maintainAspectRatio: false, animation: reduce ? false : { duration: 400 },
+        plugins: { legend: { display: false },
+          tooltip: { backgroundColor: "#ffffff", titleColor: text, bodyColor: text, borderColor: line, borderWidth: 1, padding: 10, displayColors: false,
+            callbacks: { label: function (c) { return nf.format(c.parsed.y) + " manuscripts"; } } } },
+        scales: { x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0, autoSkipPadding: 12 }, border: { color: line } },
+                  y: { beginAtZero: true, grid: { color: line }, border: { display: false }, ticks: { color: muted, precision: 0 } } }
+      }
+    });
+  }
+
+  function fail() { $("ds-main").hidden = true; $("ds-updated").textContent = ""; notice("Submission statistics are temporarily unavailable. Please try again later."); }
+  function useSample() { try { render(JSON.parse($("ds-sample").textContent), true); } catch (e) { fail(); } }
+  function start() {
+    if (!window.fetch) { PREVIEW ? useSample() : fail(); return; }
+    fetch(URL_, { cache: "no-cache", credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (s) { if (!s || s.schema_version !== "1.0" || !s.volume || !s.cohort) throw new Error("format"); render(s, false); })
+      .catch(function () { PREVIEW ? useSample() : fail(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+</div>
+</body>
+</html>
