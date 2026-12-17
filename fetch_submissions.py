@@ -58,6 +58,7 @@ AUTHOR_FACING = {ACCEPT, PENDING_REVISIONS, RESUBMIT, DECLINE, SEND_TO_PRODUCTIO
 # Submission status (PKPSubmission)
 STATUS_QUEUED, STATUS_PUBLISHED, STATUS_DECLINED, STATUS_SCHEDULED = 1, 3, 4, 5
 STAGES = {1: "Initial assessment", 3: "Peer review", 4: "Copyediting", 5: "Production"}
+DIRECT_ENTRY_DAYS = int(os.environ.get("DIRECT_ENTRY_DAYS", "7") or 7)
 
 
 def median(xs):
@@ -100,9 +101,12 @@ def list_submissions(api: OJS, since: dt.date) -> list[dict]:
                 continue
             pubs = s.get("publications") or []
             cur = next((p for p in pubs if p.get("id") == s.get("currentPublicationId")), pubs[-1] if pubs else {})
+            published = parse_ojs_date(cur.get("datePublished"))
             out.append({"id": int(s["id"]), "submitted": d, "status": int(s.get("status") or 0),
-                        "stage": int(s.get("stageId") or 0), "pub_id": cur.get("id"),
-                        "published": parse_ojs_date(cur.get("datePublished"))})
+                        "stage": int(s.get("stageId") or 0), "pub_id": cur.get("id"), "published": published,
+                        # Entered by editors for publication (editorials, back content, items handled
+                        # outside the OJS workflow): published within a few days of "submission".
+                        "direct": bool(published and (published - d).days <= DIRECT_ENTRY_DAYS)})
         offset += len(items)
         if stop or not items or offset >= int(page.get("itemsMax") or 0):
             break
@@ -137,8 +141,10 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
     vol_since = dt.date(cfg["volume_since"], 1, 1)
     list_since = min(w24_start, c_start, vol_since)
 
-    subs = list_submissions(api, list_since)
-    print(f"  {len(subs)} submissions since {iso(list_since)}", file=sys.stderr)
+    listed = list_submissions(api, list_since)
+    direct = [s for s in listed if s["direct"]]
+    subs = [s for s in listed if not s["direct"]]
+    print(f"  {len(listed)} submissions since {iso(list_since)}; {len(direct)} direct entries excluded", file=sys.stderr)
 
     # ---- volume
     in_range = lambda s, a, b: a <= s["submitted"] <= b
@@ -172,7 +178,7 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
         first = next(((d, c) for d, c in dec if c in AUTHOR_FACING), None)
         if first:
             t_first.append((first[0] - s["submitted"]).days)
-            if first[1] == INITIAL_DECLINE:
+            if first[1] == INITIAL_DECLINE and outcome == "desk_rejected":
                 t_desk.append((first[0] - s["submitted"]).days)
         sent = next((d for d, c in dec if c == EXTERNAL_REVIEW), None)
         if sent:
@@ -212,7 +218,9 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
         **({"stats_url": cfg["stats_url"]} if cfg["stats_url"] else {}),
         "period": {"window_start": iso(w12_start), "window_end": iso(w_end),
                    "window_label": f"{w12_start:%B %Y} to {w_end:%B %Y}", "last_complete_month": ym(last)},
-        "volume": {"monthly": monthly, "annual": annual, "last_12m": last12, "prev_12m": prev12},
+        "volume": {"monthly": monthly, "annual": annual, "last_12m": last12, "prev_12m": prev12,
+                   "excluded_direct_entries": [{"year": y, "count": sum(1 for s in direct if s["submitted"].year == y)}
+                                               for y in range(cfg["volume_since"], last.year + 1)]},
         "countries": {"window": "last 12 months", "items": [{"country": c, "submissions": n} for c, n in shown],
                       "other": total_c - sum(n for _, n in shown), "unknown": tally.get("??", 0),
                       "total": total_c, "country_count": len(known), "suppressed_below": cfg["min_country"]},
@@ -233,6 +241,7 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
         "workload": {"open_total": len(open_now), "by_stage": by_stage},
         "notes": [
             "Counts are manuscripts, by date first submitted. Incomplete submissions are excluded.",
+            f"Items entered by editors and published within {DIRECT_ENTRY_DAYS} days of entry (editorials, content handled outside the OJS workflow) are excluded.",
             "Outcome is the latest decision on record; a reverted decline counts as still open.",
             "Acceptance and desk-rejection rates are shares of manuscripts in the cohort with a final decision.",
             "First decision = first decision sent to authors (accept, revisions or decline); sending to review is not counted.",
@@ -328,7 +337,7 @@ def render_snippet(s: dict) -> str:
 
     out.append(f'<h2 {h2}>About these statistics</h2><p style="font-size:.9rem;">Figures come from the journal\'s '
                'Open Journal Systems (OJS 3.4) records and are refreshed daily. Manuscripts are counted by the date they '
-               'were first submitted. Decision rates and times refer to a completed year of submissions, so that most '
+               'were first submitted; items entered directly for publication (such as editorials) are not counted. Decision rates and times refer to a completed year of submissions, so that most '
                'manuscripts have reached a decision; medians are used because a few long cases would distort an average. '
                '"First decision" is the first decision sent to authors (accept, revise or decline); sending a manuscript '
                'out for review is not counted. Days to publication run from first submission to online publication. '
