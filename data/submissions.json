@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T12:59:11Z",
+  "generated_at": "2026-12-17T15:11:18Z",
   "journal": {
     "name": "Design and Technology Education: An International Journal",
     "abbreviation": "DTEIJ",
@@ -219,33 +219,11 @@
     "suppressed_below": 3
   },
   "cohort": {
+    "published": false,
     "start": "2025-01-01",
     "end": "2025-12-31",
     "label": "Manuscripts submitted in 2025",
-    "received": 34,
-    "outcomes": {
-      "desk_rejected": 9,
-      "declined_after_review": 15,
-      "declined_other": 0,
-      "accepted": 10,
-      "open": 0
-    },
-    "decided": 34,
-    "acceptance_rate": 0.294,
-    "desk_rejection_rate": 0.265,
-    "timing": {
-      "median_days_first_decision": 40,
-      "n_first_decision": 34,
-      "median_days_desk_decision": 26,
-      "n_desk_decision": 9,
-      "median_days_decision_after_review": 60,
-      "n_decision_after_review": 16,
-      "median_days_to_acceptance": 94,
-      "n_acceptance": 10,
-      "median_days_to_publication": 124,
-      "n_publication": 10,
-      "pct_first_decision_within_30_days": 0.441
-    }
+    "available_from_year": 2027
   },
   "workload": {
     "open_total": 92,
