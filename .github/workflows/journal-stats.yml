@@ -29,7 +29,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -47,13 +47,26 @@ jobs:
           OJS_API_TOKEN: ${{ secrets.OJS_API_TOKEN }}
           PUBLISH_EDITORIAL: ${{ vars.PUBLISH_EDITORIAL }}   # set to 1 once the editorial figures are checked
         run: |
-          export PAGE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          SITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
           mkdir -p _site
-          python fetch_stats.py --out _site/stats.json --snippet _site/stats-snippet.html
+          PAGE_URL="$SITE" python fetch_stats.py --out _site/stats.json --snippet _site/stats-snippet.html
+
+      - name: Fetch submission statistics from OJS
+        env:
+          OJS_BASE_URL: ${{ vars.OJS_BASE_URL }}
+          OJS_API_TOKEN: ${{ secrets.OJS_API_TOKEN }}
+        run: |
+          SITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          # If this part fails, publish the last good copy so the readership page still updates
+          PAGE_URL="${SITE}submissions.html" STATS_URL="$SITE" \
+            python fetch_submissions.py --out _site/submissions.json --snippet _site/submissions-snippet.html \
+          || { echo "::warning::Submission statistics failed; republishing the last good copy";
+               cp data/submissions.json _site/submissions.json 2>/dev/null || true; }
 
       - name: Assemble site
         run: |
           sed 's/data-preview="on"/data-preview="off"/' stats-page.html > _site/index.html
+          sed 's/data-preview="on"/data-preview="off"/' submissions-page.html > _site/submissions.html
           touch _site/.nojekyll
 
       # Keep a copy in the repo only when the figures change (roughly monthly).
@@ -74,10 +87,16 @@ jobs:
           d = json.load(open(sys.argv[1])); d.pop("generated_at", None); print(json.dumps(d, sort_keys=True))
           PY
           }
-          if [ ! -f data/stats.json ] || [ "$(strip data/stats.json)" != "$(strip _site/stats.json)" ]; then
-            cp _site/stats.json data/stats.json
-            MONTH=$(python -c "import json;print(json.load(open('_site/stats.json'))['period']['last_complete_month'])")
-            cp _site/stats.json "data/stats-to-$MONTH.json"
+          MONTH=$(python -c "import json;print(json.load(open('_site/stats.json'))['period']['last_complete_month'])")
+          CHANGED=0
+          for NAME in stats submissions; do
+            if [ ! -f "data/$NAME.json" ] || [ "$(strip data/$NAME.json)" != "$(strip _site/$NAME.json)" ]; then
+              cp "_site/$NAME.json" "data/$NAME.json"
+              cp "_site/$NAME.json" "data/$NAME-to-$MONTH.json"
+              CHANGED=1
+            fi
+          done
+          if [ "$CHANGED" = 1 ]; then
             git add data/
             git commit -m "Statistics snapshot $(date -u +%Y-%m-%d)"
             # Retry if someone commits between fetch and push
