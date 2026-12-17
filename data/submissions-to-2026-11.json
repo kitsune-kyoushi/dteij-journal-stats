@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T12:45:27Z",
+  "journal": {
+    "name": "Design and Technology Education: An International Journal",
+    "abbreviation": "DTEIJ",
+    "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation",
+    "platform": "OJS 3.4"
+  },
+  "page_url": "https://kitsune-kyoushi.github.io/dteij-journal-stats/submissions.html",
+  "stats_url": "https://kitsune-kyoushi.github.io/dteij-journal-stats/",
+  "period": {
+    "window_start": "2025-12-01",
+    "window_end": "2026-11-30",
+    "window_label": "December 2025 to November 2026",
+    "last_complete_month": "2026-11"
+  },
+  "volume": {
+    "monthly": [
+      {
+        "month": "2024-12",
+        "received": 6
+      },
+      {
+        "month": "2025-01",
+        "received": 3
+      },
+      {
+        "month": "2025-02",
+        "received": 3
+      },
+      {
+        "month": "2025-03",
+        "received": 1
+      },
+      {
+        "month": "2025-04",
+        "received": 10
+      },
+      {
+        "month": "2025-05",
+        "received": 5
+      },
+      {
+        "month": "2025-06",
+        "received": 3
+      },
+      {
+        "month": "2025-07",
+        "received": 1
+      },
+      {
+        "month": "2025-08",
+        "received": 3
+      },
+      {
+        "month": "2025-09",
+        "received": 13
+      },
+      {
+        "month": "2025-10",
+        "received": 6
+      },
+      {
+        "month": "2025-11",
+        "received": 3
+      },
+      {
+        "month": "2025-12",
+        "received": 3
+      },
+      {
+        "month": "2026-01",
+        "received": 4
+      },
+      {
+        "month": "2026-02",
+        "received": 9
+      },
+      {
+        "month": "2026-03",
+        "received": 6
+      },
+      {
+        "month": "2026-04",
+        "received": 16
+      },
+      {
+        "month": "2026-05",
+        "received": 8
+      },
+      {
+        "month": "2026-06",
+        "received": 19
+      },
+      {
+        "month": "2026-07",
+        "received": 24
+      },
+      {
+        "month": "2026-08",
+        "received": 25
+      },
+      {
+        "month": "2026-09",
+        "received": 29
+      },
+      {
+        "month": "2026-10",
+        "received": 26
+      },
+      {
+        "month": "2026-11",
+        "received": 25
+      }
+    ],
+    "annual": [
+      {
+        "year": 2024,
+        "received": 152,
+        "partial": false
+      },
+      {
+        "year": 2025,
+        "received": 54,
+        "partial": false
+      },
+      {
+        "year": 2026,
+        "received": 191,
+        "partial": true
+      }
+    ],
+    "last_12m": 194,
+    "prev_12m": 57
+  },
+  "countries": {
+    "window": "last 12 months",
+    "items": [
+      {
+        "country": "India",
+        "submissions": 22
+      },
+      {
+        "country": "United Kingdom",
+        "submissions": 19
+      },
+      {
+        "country": "Türkiye",
+        "submissions": 16
+      },
+      {
+        "country": "Nigeria",
+        "submissions": 10
+      },
+      {
+        "country": "Ghana",
+        "submissions": 9
+      },
+      {
+        "country": "Malaysia",
+        "submissions": 9
+      },
+      {
+        "country": "Indonesia",
+        "submissions": 7
+      },
+      {
+        "country": "United States",
+        "submissions": 7
+      },
+      {
+        "country": "China",
+        "submissions": 6
+      },
+      {
+        "country": "South Africa",
+        "submissions": 6
+      },
+      {
+        "country": "Ukraine",
+        "submissions": 6
+      },
+      {
+        "country": "Philippines",
+        "submissions": 5
+      },
+      {
+        "country": "Sweden",
+        "submissions": 5
+      },
+      {
+        "country": "Finland",
+        "submissions": 4
+      },
+      {
+        "country": "Thailand",
+        "submissions": 4
+      }
+    ],
+    "other": 59,
+    "unknown": 0,
+    "total": 194,
+    "country_count": 55,
+    "suppressed_below": 3
+  },
+  "cohort": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "label": "Manuscripts submitted in 2025",
+    "received": 54,
+    "outcomes": {
+      "desk_rejected": 12,
+      "declined_after_review": 15,
+      "declined_other": 0,
+      "accepted": 27,
+      "open": 0
+    },
+    "decided": 54,
+    "acceptance_rate": 0.5,
+    "desk_rejection_rate": 0.222,
+    "timing": {
+      "median_days_first_decision": 34,
+      "n_first_decision": 42,
+      "median_days_desk_decision": 20,
+      "n_desk_decision": 20,
+      "median_days_decision_after_review": 60,
+      "n_decision_after_review": 16,
+      "median_days_to_acceptance": 72,
+      "n_acceptance": 15,
+      "median_days_to_publication": 1,
+      "n_publication": 27,
+      "pct_first_decision_within_30_days": 0.476
+    }
+  },
+  "workload": {
+    "open_total": 92,
+    "by_stage": [
+      {
+        "stage": "Initial assessment",
+        "count": 43
+      },
+      {
+        "stage": "Peer review",
+        "count": 25
+      },
+      {
+        "stage": "Copyediting",
+        "count": 2
+      },
+      {
+        "stage": "Production",
+        "count": 22
+      }
+    ]
+  },
+  "notes": [
+    "Counts are manuscripts, by date first submitted. Incomplete submissions are excluded.",
+    "Outcome is the latest decision on record; a reverted decline counts as still open.",
+    "Acceptance and desk-rejection rates are shares of manuscripts in the cohort with a final decision.",
+    "First decision = first decision sent to authors (accept, revisions or decline); sending to review is not counted.",
+    "Country is that of the corresponding author as entered in OJS."
+  ]
+}
