@@ -130,9 +130,10 @@
     </div>
   </section>
 
-  <section aria-labelledby="ds-h-dec">
+  <section aria-labelledby="ds-h-dec" id="ds-dec-section">
     <h2 id="ds-h-dec">Decisions and timing</h2>
     <p id="ds-cohort" class="ds-sub"></p>
+    <p id="ds-held" hidden></p>
     <ul class="ds-grid" id="ds-timing"></ul>
     <div class="ds-scroll" role="region" aria-label="Outcomes" tabindex="0">
       <table>
@@ -231,7 +232,8 @@
   }
 
   function render(s, isSample) {
-    var v = s.volume, c = s.cohort, t = c.timing, co = s.countries, w = s.workload;
+    var v = s.volume, c = s.cohort, t = c.timing || {}, co = s.countries, w = s.workload;
+    var held = c.published === false;
     $("ds-main").removeAttribute("data-loading");
     $("ds-updated").textContent = "Last updated " + dateLabel(s.generated_at) + ". Monthly figures run to " + monthLabel(s.period.last_complete_month, true) + ".";
     var links = $("ds-links"); links.textContent = "";
@@ -247,8 +249,11 @@
     var ch = v.prev_12m ? Math.round((v.last_12m - v.prev_12m) / v.prev_12m * 100) : null;
     setCard(k[0], "Manuscripts received", fmt(v.last_12m), ch === null ? "last 12 months" : "last 12 months; " + (ch >= 0 ? "up " : "down ") + Math.abs(ch) + "% on the previous 12");
     setCard(k[1], "Under consideration", fmt(w.open_total), "manuscripts in progress today");
-    setCard(k[2], "Acceptance rate", pct(c.acceptance_rate), c.label.replace("Manuscripts", "manuscripts"));
-    setCard(k[3], "Median days to first decision", fmt(t.median_days_first_decision), c.label.replace("Manuscripts", "manuscripts"));
+    if (held) { k[2].hidden = true; k[3].hidden = true; }
+    else {
+      setCard(k[2], "Acceptance rate", pct(c.acceptance_rate), c.label.replace("Manuscripts", "manuscripts"));
+      setCard(k[3], "Median days to first decision", fmt(t.median_days_first_decision), c.label.replace("Manuscripts", "manuscripts"));
+    }
     setCard(k[4], "Countries", fmt(co.country_count), "of corresponding authors, last 12 months");
 
     // Volume
@@ -261,6 +266,11 @@
     v.annual.forEach(function (a) { yt.appendChild(el("tr", null, [el("th", { scope: "row", text: a.year + (a.partial ? " (to date)" : "") }), td(fmt(a.received), "num")])); });
 
     // Decisions
+    if (held) {
+      Array.prototype.forEach.call($("ds-dec-section").children, function (n) { if (n.tagName !== "H2") n.hidden = true; });
+      var hp = $("ds-held"); hp.hidden = false;
+      hp.textContent = "Acceptance rates and decision times will be published from January " + c.available_from_year + ", based on manuscripts submitted in " + (c.available_from_year - 1) + ".";
+    } else {
     $("ds-cohort").textContent = c.label + ": " + fmt(c.received) + " manuscripts, of which " + fmt(c.decided) + " have a final decision.";
     var tg = $("ds-timing"); tg.textContent = "";
     [["Acceptance rate", pct(c.acceptance_rate), "of manuscripts with a final decision"],
@@ -276,6 +286,7 @@
     var rows = [["Accepted", o.accepted], ["Declined after review", o.declined_after_review], ["Declined without review (desk rejection)", o.desk_rejected], ["Withdrawn or declined, other", o.declined_other], ["Still under consideration", o.open]];
     var omax = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
     rows.forEach(function (r) { if (r[0].indexOf("Withdrawn") === 0 && !r[1]) return; ot.appendChild(barRow(r[0], r[1], c.received, omax)); });
+    }
 
     // Workload
     var st = $("ds-stage-table"); st.textContent = "";

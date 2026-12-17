@@ -65,8 +65,12 @@
     },
     "cohort": {
       "type": "object",
-      "required": ["start", "end", "label", "received", "outcomes", "decided", "acceptance_rate", "desk_rejection_rate", "timing"],
+      "required": ["published", "start", "end", "label"],
+      "if": { "properties": { "published": { "const": true } } },
+      "then": { "required": ["received", "outcomes", "decided", "acceptance_rate", "desk_rejection_rate", "timing"] },
       "properties": {
+        "published": { "type": "boolean", "description": "false = decision figures held back; only the period is given." },
+        "available_from_year": { "type": "integer" },
         "start": { "$ref": "#/$defs/date" },
         "end": { "$ref": "#/$defs/date" },
         "label": { "type": "string" },

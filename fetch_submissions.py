@@ -160,8 +160,9 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
     last12 = sum(1 for s in subs if in_range(s, w12_start, w_end))
     prev12 = sum(1 for s in subs if in_range(s, add_months(w12_start, -12), w12_start - dt.timedelta(days=1)))
 
-    # ---- decisions for the cohort
-    need = [s for s in subs if in_range(s, c_start, c_end)]
+    # ---- decisions for the cohort (held back until the cohort ends in COHORT_FIRST_YEAR or later)
+    cohort_published = c_end.year >= cfg["cohort_first_year"]
+    need = [s for s in subs if in_range(s, c_start, c_end)] if cohort_published else []
     for s in need:
         raw = api.get(f"/submissions/{s['id']}/decisions") or []
         s["decisions"] = sorted(((parse_ojs_date(x.get("dateDecided")), int(x.get("decision") or 0))
@@ -224,7 +225,9 @@ def build(api: OJS, cfg: dict, today: dt.date) -> dict:
         "countries": {"window": "last 12 months", "items": [{"country": c, "submissions": n} for c, n in shown],
                       "other": total_c - sum(n for _, n in shown), "unknown": tally.get("??", 0),
                       "total": total_c, "country_count": len(known), "suppressed_below": cfg["min_country"]},
-        "cohort": {
+        "cohort": {"published": False, "start": iso(c_start), "end": iso(c_end), "label": c_label,
+                   "available_from_year": cfg["cohort_first_year"] + 1} if not cohort_published else {
+            "published": True,
             "start": iso(c_start), "end": iso(c_end), "label": c_label, "received": len(cohort),
             "outcomes": counts, "decided": decided,
             "acceptance_rate": rate(counts["accepted"]),
@@ -274,7 +277,8 @@ def render_snippet(s: dict) -> str:
                 f'<p style="margin:.25rem 0 .2rem;font-size:2rem;font-weight:900;color:{navy};line-height:1.1;">'
                 f'{e(value)}</p><p style="margin:0;font-size:.82rem;color:{muted};">{e(note)}</p></div>')
 
-    v, c, co, t, w = s["volume"], s["cohort"], s["countries"], s["cohort"]["timing"], s["workload"]
+    v, c, co, w = s["volume"], s["cohort"], s["countries"], s["workload"]
+    t = c.get("timing", {})
     out = [f'<!-- DTEIJ submission statistics: generated {e(s["generated_at"])} by fetch_submissions.py. '
            'Replace the whole page content each month. -->', '<div id="dteij-subs" style="line-height:1.55;">']
     if s.get("page_url"):
@@ -306,25 +310,30 @@ def render_snippet(s: dict) -> str:
         out.append(f'<tr><td {td}>{a["year"]}{" (to date)" if a["partial"] else ""}</td><td {tdr}>{fmt(a["received"])}</td></tr>')
     out.append('</tbody></table>')
 
-    out.append(f'<h2 {h2}>Decisions and timing</h2><p style="font-size:.9rem;color:{muted};">{e(c["label"])} '
-               f'({fmt(c["received"])} manuscripts; {fmt(c["decided"])} with a final decision).</p><div>')
-    out.append(card("Acceptance rate", pct(c["acceptance_rate"]), "of manuscripts with a final decision"))
-    out.append(card("Desk rejection rate", pct(c["desk_rejection_rate"]), "declined without external review"))
-    out.append(card("Median days to first decision", fmt(t["median_days_first_decision"]), f'n = {fmt(t["n_first_decision"])}'))
-    out.append(card("Median days to decision after review", fmt(t["median_days_decision_after_review"]),
-                    f'n = {fmt(t["n_decision_after_review"])}'))
-    out.append(card("Median days to acceptance", fmt(t["median_days_to_acceptance"]), f'n = {fmt(t["n_acceptance"])}'))
-    out.append(card("Median days to publication", fmt(t["median_days_to_publication"]), f'n = {fmt(t["n_publication"])}'))
-    out.append('</div>')
-    o = c["outcomes"]
-    out.append(f'<table style="width:100%;border-collapse:collapse;font-size:.88rem;"><caption style="text-align:left;'
-               f'color:{muted};padding:0 0 .4rem;">Outcomes, {e(c["label"].lower())}</caption><thead><tr><th {th}>Outcome'
-               f'</th><th {thr}>Manuscripts</th></tr></thead><tbody>')
-    for lab, k in [("Accepted", "accepted"), ("Declined after review", "declined_after_review"),
-                   ("Declined without review (desk rejection)", "desk_rejected"),
-                   ("Withdrawn or declined, other", "declined_other"), ("Still under consideration", "open")]:
-        out.append(f'<tr><td {td}>{lab}</td><td {tdr}>{fmt(o[k])}</td></tr>')
-    out.append('</tbody></table>')
+    if not c.get("published", True):
+        out.append(f'<h2 {h2}>Decisions and timing</h2><p style="font-size:.95rem;">Acceptance rates and decision '
+                   f'times will be published from January {c["available_from_year"]}, based on manuscripts submitted '
+                   f'in {c["available_from_year"] - 1}.</p>')
+    else:
+        out.append(f'<h2 {h2}>Decisions and timing</h2><p style="font-size:.9rem;color:{muted};">{e(c["label"])} '
+                   f'({fmt(c["received"])} manuscripts; {fmt(c["decided"])} with a final decision).</p><div>')
+        out.append(card("Acceptance rate", pct(c["acceptance_rate"]), "of manuscripts with a final decision"))
+        out.append(card("Desk rejection rate", pct(c["desk_rejection_rate"]), "declined without external review"))
+        out.append(card("Median days to first decision", fmt(t["median_days_first_decision"]), f'n = {fmt(t["n_first_decision"])}'))
+        out.append(card("Median days to decision after review", fmt(t["median_days_decision_after_review"]),
+                        f'n = {fmt(t["n_decision_after_review"])}'))
+        out.append(card("Median days to acceptance", fmt(t["median_days_to_acceptance"]), f'n = {fmt(t["n_acceptance"])}'))
+        out.append(card("Median days to publication", fmt(t["median_days_to_publication"]), f'n = {fmt(t["n_publication"])}'))
+        out.append('</div>')
+        o = c["outcomes"]
+        out.append(f'<table style="width:100%;border-collapse:collapse;font-size:.88rem;"><caption style="text-align:left;'
+                   f'color:{muted};padding:0 0 .4rem;">Outcomes, {e(c["label"].lower())}</caption><thead><tr><th {th}>Outcome'
+                   f'</th><th {thr}>Manuscripts</th></tr></thead><tbody>')
+        for lab, k in [("Accepted", "accepted"), ("Declined after review", "declined_after_review"),
+                       ("Declined without review (desk rejection)", "desk_rejected"),
+                       ("Withdrawn or declined, other", "declined_other"), ("Still under consideration", "open")]:
+            out.append(f'<tr><td {td}>{lab}</td><td {tdr}>{fmt(o[k])}</td></tr>')
+        out.append('</tbody></table>')
 
     if co["items"]:
         out.append(f'<h2 {h2}>Where submissions come from</h2><table style="width:100%;border-collapse:collapse;'
@@ -362,6 +371,8 @@ def main(argv=None) -> int:
         "lag_days": env_int("LAG_DAYS", 2),
         "cohort_period": os.environ.get("COHORT_PERIOD", "previous-year").strip() or "previous-year",
         "volume_since": env_int("VOLUME_SINCE", 2024),
+        # Decision figures start with this submission year (earlier years predate the full OJS workflow)
+        "cohort_first_year": env_int("COHORT_FIRST_YEAR", 2026),
         "min_country": env_int("MIN_COUNTRY_SUBMISSIONS", 3),
         "top_countries": env_int("TOP_COUNTRIES", 15),
         "page_url": os.environ.get("PAGE_URL", "").strip(),
