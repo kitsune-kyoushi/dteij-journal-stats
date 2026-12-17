@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T12:45:27Z",
+  "generated_at": "2026-12-17T12:59:11Z",
   "journal": {
     "name": "Design and Technology Education: An International Journal",
     "abbreviation": "DTEIJ",
@@ -19,7 +19,7 @@
     "monthly": [
       {
         "month": "2024-12",
-        "received": 6
+        "received": 5
       },
       {
         "month": "2025-01",
@@ -35,7 +35,7 @@
       },
       {
         "month": "2025-04",
-        "received": 10
+        "received": 0
       },
       {
         "month": "2025-05",
@@ -55,7 +55,7 @@
       },
       {
         "month": "2025-09",
-        "received": 13
+        "received": 5
       },
       {
         "month": "2025-10",
@@ -67,7 +67,7 @@
       },
       {
         "month": "2025-12",
-        "received": 3
+        "received": 1
       },
       {
         "month": "2026-01",
@@ -117,12 +117,12 @@
     "annual": [
       {
         "year": 2024,
-        "received": 152,
+        "received": 54,
         "partial": false
       },
       {
         "year": 2025,
-        "received": 54,
+        "received": 34,
         "partial": false
       },
       {
@@ -131,8 +131,22 @@
         "partial": true
       }
     ],
-    "last_12m": 194,
-    "prev_12m": 57
+    "last_12m": 192,
+    "prev_12m": 38,
+    "excluded_direct_entries": [
+      {
+        "year": 2024,
+        "count": 98
+      },
+      {
+        "year": 2025,
+        "count": 20
+      },
+      {
+        "year": 2026,
+        "count": 0
+      }
+    ]
   },
   "countries": {
     "window": "last 12 months",
@@ -143,7 +157,7 @@
       },
       {
         "country": "United Kingdom",
-        "submissions": 19
+        "submissions": 17
       },
       {
         "country": "Türkiye",
@@ -200,7 +214,7 @@
     ],
     "other": 59,
     "unknown": 0,
-    "total": 194,
+    "total": 192,
     "country_count": 55,
     "suppressed_below": 3
   },
@@ -208,29 +222,29 @@
     "start": "2025-01-01",
     "end": "2025-12-31",
     "label": "Manuscripts submitted in 2025",
-    "received": 54,
+    "received": 34,
     "outcomes": {
-      "desk_rejected": 12,
+      "desk_rejected": 9,
       "declined_after_review": 15,
       "declined_other": 0,
-      "accepted": 27,
+      "accepted": 10,
       "open": 0
     },
-    "decided": 54,
-    "acceptance_rate": 0.5,
-    "desk_rejection_rate": 0.222,
+    "decided": 34,
+    "acceptance_rate": 0.294,
+    "desk_rejection_rate": 0.265,
     "timing": {
-      "median_days_first_decision": 34,
-      "n_first_decision": 42,
-      "median_days_desk_decision": 20,
-      "n_desk_decision": 20,
+      "median_days_first_decision": 40,
+      "n_first_decision": 34,
+      "median_days_desk_decision": 26,
+      "n_desk_decision": 9,
       "median_days_decision_after_review": 60,
       "n_decision_after_review": 16,
-      "median_days_to_acceptance": 72,
-      "n_acceptance": 15,
-      "median_days_to_publication": 1,
-      "n_publication": 27,
-      "pct_first_decision_within_30_days": 0.476
+      "median_days_to_acceptance": 94,
+      "n_acceptance": 10,
+      "median_days_to_publication": 124,
+      "n_publication": 10,
+      "pct_first_decision_within_30_days": 0.441
     }
   },
   "workload": {
@@ -256,6 +270,7 @@
   },
   "notes": [
     "Counts are manuscripts, by date first submitted. Incomplete submissions are excluded.",
+    "Items entered by editors and published within 7 days of entry (editorials, content handled outside the OJS workflow) are excluded.",
     "Outcome is the latest decision on record; a reverted decline counts as still open.",
     "Acceptance and desk-rejection rates are shares of manuscripts in the cohort with a final decision.",
     "First decision = first decision sent to authors (accept, revisions or decline); sending to review is not counted.",
