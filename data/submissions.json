@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T13:38:11Z",
+  "generated_at": "2026-12-30T12:55:22Z",
   "journal": {
     "name": "Design and Technology Education: An International Journal",
     "abbreviation": "DTEIJ",
@@ -226,11 +226,11 @@
     "available_from_year": 2027
   },
   "workload": {
-    "open_total": 76,
+    "open_total": 79,
     "by_stage": [
       {
         "stage": "Initial assessment",
-        "count": 50
+        "count": 53
       },
       {
         "stage": "Peer review",
