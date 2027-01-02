@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2027-01-02T12:22:49Z",
+  "journal": {
+    "name": "Design and Technology Education: An International Journal",
+    "abbreviation": "DTEIJ",
+    "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation",
+    "platform": "OJS 3.4"
+  },
+  "page_url": "https://kitsune-kyoushi.github.io/dteij-journal-stats/submissions.html",
+  "stats_url": "https://kitsune-kyoushi.github.io/dteij-journal-stats/",
+  "period": {
+    "window_start": "2026-01-01",
+    "window_end": "2026-12-31",
+    "window_label": "January 2026 to December 2026",
+    "last_complete_month": "2026-12"
+  },
+  "volume": {
+    "monthly": [
+      {
+        "month": "2025-01",
+        "received": 3
+      },
+      {
+        "month": "2025-02",
+        "received": 3
+      },
+      {
+        "month": "2025-03",
+        "received": 1
+      },
+      {
+        "month": "2025-04",
+        "received": 0
+      },
+      {
+        "month": "2025-05",
+        "received": 5
+      },
+      {
+        "month": "2025-06",
+        "received": 3
+      },
+      {
+        "month": "2025-07",
+        "received": 1
+      },
+      {
+        "month": "2025-08",
+        "received": 3
+      },
+      {
+        "month": "2025-09",
+        "received": 5
+      },
+      {
+        "month": "2025-10",
+        "received": 6
+      },
+      {
+        "month": "2025-11",
+        "received": 3
+      },
+      {
+        "month": "2025-12",
+        "received": 1
+      },
+      {
+        "month": "2026-01",
+        "received": 4
+      },
+      {
+        "month": "2026-02",
+        "received": 9
+      },
+      {
+        "month": "2026-03",
+        "received": 6
+      },
+      {
+        "month": "2026-04",
+        "received": 16
+      },
+      {
+        "month": "2026-05",
+        "received": 8
+      },
+      {
+        "month": "2026-06",
+        "received": 19
+      },
+      {
+        "month": "2026-07",
+        "received": 24
+      },
+      {
+        "month": "2026-08",
+        "received": 25
+      },
+      {
+        "month": "2026-09",
+        "received": 29
+      },
+      {
+        "month": "2026-10",
+        "received": 26
+      },
+      {
+        "month": "2026-11",
+        "received": 25
+      },
+      {
+        "month": "2026-12",
+        "received": 29
+      }
+    ],
+    "annual": [
+      {
+        "year": 2024,
+        "received": 54,
+        "partial": false
+      },
+      {
+        "year": 2025,
+        "received": 34,
+        "partial": false
+      },
+      {
+        "year": 2026,
+        "received": 220,
+        "partial": false
+      }
+    ],
+    "last_12m": 220,
+    "prev_12m": 34,
+    "excluded_direct_entries": [
+      {
+        "year": 2024,
+        "count": 98
+      },
+      {
+        "year": 2025,
+        "count": 20
+      },
+      {
+        "year": 2026,
+        "count": 2
+      }
+    ]
+  },
+  "countries": {
+    "window": "last 12 months",
+    "items": [
+      {
+        "country": "India",
+        "submissions": 23
+      },
+      {
+        "country": "Türkiye",
+        "submissions": 19
+      },
+      {
+        "country": "United Kingdom",
+        "submissions": 17
+      },
+      {
+        "country": "Ghana",
+        "submissions": 12
+      },
+      {
+        "country": "Indonesia",
+        "submissions": 12
+      },
+      {
+        "country": "Nigeria",
+        "submissions": 12
+      },
+      {
+        "country": "China",
+        "submissions": 10
+      },
+      {
+        "country": "Malaysia",
+        "submissions": 10
+      },
+      {
+        "country": "United States",
+        "submissions": 7
+      },
+      {
+        "country": "South Africa",
+        "submissions": 6
+      },
+      {
+        "country": "Ukraine",
+        "submissions": 6
+      },
+      {
+        "country": "Philippines",
+        "submissions": 5
+      },
+      {
+        "country": "Sweden",
+        "submissions": 5
+      },
+      {
+        "country": "Uzbekistan",
+        "submissions": 5
+      },
+      {
+        "country": "Finland",
+        "submissions": 4
+      }
+    ],
+    "other": 67,
+    "unknown": 1,
+    "total": 220,
+    "country_count": 55,
+    "suppressed_below": 3
+  },
+  "cohort": {
+    "published": true,
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "label": "Manuscripts submitted in 2026",
+    "received": 220,
+    "outcomes": {
+      "desk_rejected": 86,
+      "declined_after_review": 6,
+      "declined_other": 0,
+      "accepted": 50,
+      "open": 78
+    },
+    "decided": 142,
+    "acceptance_rate": 0.352,
+    "desk_rejection_rate": 0.606,
+    "timing": {
+      "median_days_first_decision": 12,
+      "n_first_decision": 138,
+      "median_days_desk_decision": 5,
+      "n_desk_decision": 85,
+      "median_days_decision_after_review": 74,
+      "n_decision_after_review": 45,
+      "median_days_to_acceptance": 92,
+      "n_acceptance": 39,
+      "median_days_to_publication": 148,
+      "n_publication": 49,
+      "pct_first_decision_within_30_days": 0.623
+    }
+  },
+  "workload": {
+    "open_total": 79,
+    "by_stage": [
+      {
+        "stage": "Initial assessment",
+        "count": 54
+      },
+      {
+        "stage": "Peer review",
+        "count": 24
+      },
+      {
+        "stage": "Copyediting",
+        "count": 0
+      },
+      {
+        "stage": "Production",
+        "count": 1
+      }
+    ]
+  },
+  "notes": [
+    "Counts are manuscripts, by date first submitted. Incomplete submissions are excluded.",
+    "Items entered by editors and published within 7 days of entry (editorials, content handled outside the OJS workflow) are excluded.",
+    "Outcome is the latest decision on record; a reverted decline counts as still open.",
+    "Acceptance and desk-rejection rates are shares of manuscripts in the cohort with a final decision.",
+    "First decision = first decision sent to authors (accept, revisions or decline); sending to review is not counted.",
+    "Country is that of the corresponding author as entered in OJS."
+  ]
+}

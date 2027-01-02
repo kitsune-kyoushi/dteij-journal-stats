@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2027-01-02T12:18:00Z",
+  "journal": {
+    "name": "Design and Technology Education: An International Journal",
+    "abbreviation": "DTEIJ",
+    "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation",
+    "platform": "OJS 3.4"
+  },
+  "period": {
+    "window_start": "2026-01-01",
+    "window_end": "2026-12-31",
+    "window_label": "January 2026 to December 2026",
+    "last_complete_month": "2026-12",
+    "lag_days": 2
+  },
+  "page_url": "https://kitsune-kyoushi.github.io/dteij-journal-stats/",
+  "usage": {
+    "monthly": [
+      {
+        "month": "2026-01",
+        "abstract_views": 20365,
+        "downloads": 5478,
+        "homepage_views": 4150
+      },
+      {
+        "month": "2026-02",
+        "abstract_views": 27674,
+        "downloads": 4156,
+        "homepage_views": 3930
+      },
+      {
+        "month": "2026-03",
+        "abstract_views": 26237,
+        "downloads": 4812,
+        "homepage_views": 4499
+      },
+      {
+        "month": "2026-04",
+        "abstract_views": 33535,
+        "downloads": 5426,
+        "homepage_views": 4753
+      },
+      {
+        "month": "2026-05",
+        "abstract_views": 34436,
+        "downloads": 7289,
+        "homepage_views": 4588
+      },
+      {
+        "month": "2026-06",
+        "abstract_views": 26085,
+        "downloads": 6133,
+        "homepage_views": 4758
+      },
+      {
+        "month": "2026-07",
+        "abstract_views": 23045,
+        "downloads": 7337,
+        "homepage_views": 5251
+      },
+      {
+        "month": "2026-08",
+        "abstract_views": 21012,
+        "downloads": 12004,
+        "homepage_views": 5139
+      },
+      {
+        "month": "2026-09",
+        "abstract_views": 35303,
+        "downloads": 10757,
+        "homepage_views": 4464
+      },
+      {
+        "month": "2026-10",
+        "abstract_views": 26037,
+        "downloads": 17562,
+        "homepage_views": 4697
+      },
+      {
+        "month": "2026-11",
+        "abstract_views": 22515,
+        "downloads": 19804,
+        "homepage_views": 4926
+      },
+      {
+        "month": "2026-12",
+        "abstract_views": 46000,
+        "downloads": 32640,
+        "homepage_views": 2730
+      }
+    ],
+    "totals_12m": {
+      "abstract_views": 342244,
+      "downloads": 133398,
+      "homepage_views": 53885
+    },
+    "totals_prev_12m": {
+      "abstract_views": 90618,
+      "downloads": 45181,
+      "homepage_views": 29853
+    },
+    "totals_since": {
+      "since": "2023-01-01",
+      "abstract_views": 496669,
+      "downloads": 221577
+    }
+  },
+  "top_articles": {
+    "last_12_months": [
+      {
+        "id": 1516,
+        "title": "Peer Collaboration of Six-year olds when Undertaking a Design Task",
+        "authors": "Yliverronen et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1516",
+        "abstract_views": 8198,
+        "downloads": 447,
+        "total": 8645,
+        "rank": 1
+      },
+      {
+        "id": 3433,
+        "title": "Reflecting on the Implications of the 2025 Curriculum and Assessment Review for Design and Technology in England",
+        "authors": "McLain et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3433",
+        "abstract_views": 2375,
+        "downloads": 652,
+        "total": 3027,
+        "rank": 2
+      },
+      {
+        "id": 3354,
+        "title": "Generative AI – Creative Pedagogy Versus Creative Application",
+        "authors": "Addy",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3354",
+        "abstract_views": 2188,
+        "downloads": 741,
+        "total": 2929,
+        "rank": 3
+      },
+      {
+        "id": 2433,
+        "title": "The AI generative text-to-image creative learning process: An art and design educational perspective",
+        "authors": "Ringvold et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/2433",
+        "abstract_views": 2078,
+        "downloads": 674,
+        "total": 2752,
+        "rank": 4
+      },
+      {
+        "id": 3044,
+        "title": "Artificial Intelligence as a Tool for Individual and Collaborative Creativity in Design Education",
+        "authors": "Petrova et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3044",
+        "abstract_views": 1592,
+        "downloads": 560,
+        "total": 2152,
+        "rank": 5
+      },
+      {
+        "id": 1679,
+        "title": "Transforming Constructivist Learning into Action: Design Thinking in education",
+        "authors": "Scheer et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1679",
+        "abstract_views": 1289,
+        "downloads": 659,
+        "total": 1948,
+        "rank": 6
+      },
+      {
+        "id": 3365,
+        "title": "Designing Futures: Place-Based STEM Learning through Cultural and Spatial Innovation",
+        "authors": "Chandrasekera et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3365",
+        "abstract_views": 1382,
+        "downloads": 510,
+        "total": 1892,
+        "rank": 7
+      },
+      {
+        "id": 3367,
+        "title": "Fostering Creativity in School Makerspaces: Principles and a Framework for Assessing Creativity-Supportive Design",
+        "authors": "Kolesnyk et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3367",
+        "abstract_views": 1298,
+        "downloads": 562,
+        "total": 1860,
+        "rank": 8
+      },
+      {
+        "id": 3480,
+        "title": "A Structured Instructional Framework for Research-Based Problem Framing in Industrial Design Education: The User Research Module (URM)",
+        "authors": "Sarışın Coşkun",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3480",
+        "abstract_views": 1352,
+        "downloads": 457,
+        "total": 1809,
+        "rank": 9
+      },
+      {
+        "id": 3173,
+        "title": "The way Technology Teachers Think: The Role of Metaphor and Reflection for Technology Education practice",
+        "authors": "Larsson",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3173",
+        "abstract_views": 1408,
+        "downloads": 328,
+        "total": 1736,
+        "rank": 10
+      }
+    ],
+    "since": "2023-01-01",
+    "since_start": [
+      {
+        "id": 1516,
+        "title": "Peer Collaboration of Six-year olds when Undertaking a Design Task",
+        "authors": "Yliverronen et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1516",
+        "abstract_views": 12265,
+        "downloads": 591,
+        "total": 12856,
+        "rank": 1
+      },
+      {
+        "id": 2433,
+        "title": "The AI generative text-to-image creative learning process: An art and design educational perspective",
+        "authors": "Ringvold et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/2433",
+        "abstract_views": 3598,
+        "downloads": 1225,
+        "total": 4823,
+        "rank": 2
+      },
+      {
+        "id": 1183,
+        "title": "Teacher perceptions of critical thinking skills within primary school design and technology",
+        "authors": "Brown",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1183",
+        "abstract_views": 2434,
+        "downloads": 1325,
+        "total": 3759,
+        "rank": 3
+      },
+      {
+        "id": 3044,
+        "title": "Artificial Intelligence as a Tool for Individual and Collaborative Creativity in Design Education",
+        "authors": "Petrova et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3044",
+        "abstract_views": 2531,
+        "downloads": 1034,
+        "total": 3565,
+        "rank": 4
+      },
+      {
+        "id": 1692,
+        "title": "The Impact of Lack of Resources on Declining Students’ Enrolments in Design and Technology in Botswana Junior Secondary Schools",
+        "authors": "Gaotlhobogwe",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1692",
+        "abstract_views": 2362,
+        "downloads": 1124,
+        "total": 3486,
+        "rank": 5
+      },
+      {
+        "id": 3433,
+        "title": "Reflecting on the Implications of the 2025 Curriculum and Assessment Review for Design and Technology in England",
+        "authors": "McLain et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3433",
+        "abstract_views": 2718,
+        "downloads": 752,
+        "total": 3470,
+        "rank": 6
+      },
+      {
+        "id": 1116,
+        "title": "Creativity in education : a review",
+        "authors": "Spendlove",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1116",
+        "abstract_views": 1958,
+        "downloads": 1364,
+        "total": 3322,
+        "rank": 7
+      },
+      {
+        "id": 1679,
+        "title": "Transforming Constructivist Learning into Action: Design Thinking in education",
+        "authors": "Scheer et al.",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1679",
+        "abstract_views": 2097,
+        "downloads": 1192,
+        "total": 3289,
+        "rank": 8
+      },
+      {
+        "id": 3354,
+        "title": "Generative AI – Creative Pedagogy Versus Creative Application",
+        "authors": "Addy",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/3354",
+        "abstract_views": 2309,
+        "downloads": 785,
+        "total": 3094,
+        "rank": 9
+      },
+      {
+        "id": 1748,
+        "title": "STEM Education: Proceed with caution",
+        "authors": "Williams",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/article/view/1748",
+        "abstract_views": 1079,
+        "downloads": 1869,
+        "total": 2948,
+        "rank": 10
+      }
+    ]
+  },
+  "top_issues": {
+    "last_12_months": [
+      {
+        "id": 296,
+        "label": "Vol. 31 No. 2 (2026)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/296",
+        "toc_views": 3054,
+        "galley_downloads": 693,
+        "total": 3747
+      },
+      {
+        "id": 287,
+        "label": "Vol. 31 No. 1 (2026)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/287",
+        "toc_views": 2225,
+        "galley_downloads": 540,
+        "total": 2765
+      },
+      {
+        "id": 277,
+        "label": "Vol. 30 No. 3 (2025)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/277",
+        "toc_views": 1621,
+        "galley_downloads": 757,
+        "total": 2378
+      },
+      {
+        "id": 256,
+        "label": "Vol. 30 No. 1 (2025)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/256",
+        "toc_views": 700,
+        "galley_downloads": 523,
+        "total": 1223
+      },
+      {
+        "id": 188,
+        "label": "Vol. 29 No. 2 (2024)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/188",
+        "toc_views": 427,
+        "galley_downloads": 282,
+        "total": 709
+      },
+      {
+        "id": 268,
+        "label": "Vol. 30 No. 2 (2025)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/268",
+        "toc_views": 519,
+        "galley_downloads": 187,
+        "total": 706
+      },
+      {
+        "id": 122,
+        "label": "Vol. 23 No. 1 (2018)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/122",
+        "toc_views": 236,
+        "galley_downloads": 462,
+        "total": 698
+      },
+      {
+        "id": 106,
+        "label": "Vol. 28 No. 1 (2023)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/106",
+        "toc_views": 329,
+        "galley_downloads": 309,
+        "total": 638
+      },
+      {
+        "id": 193,
+        "label": "Vol. 29 No. 3 (2024)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/193",
+        "toc_views": 490,
+        "galley_downloads": 133,
+        "total": 623
+      },
+      {
+        "id": 330,
+        "label": "Vol. 31 No. 3 (2026)",
+        "url": "https://openjournals.ljmu.ac.uk/DesignTechnologyEducation/issue/view/330",
+        "toc_views": 496,
+        "galley_downloads": 96,
+        "total": 592
+      }
+    ]
+  },
+  "editorial": {
+    "published": false,
+    "window": {
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "label": "Submissions received in 2026",
+      "basis": "submission date"
+    },
+    "submissions_received": null,
+    "acceptance_rate": null
+  },
+  "readership": {
+    "available": true,
+    "countries": [
+      {
+        "country": "United States",
+        "views": 117261
+      },
+      {
+        "country": "Singapore",
+        "views": 50147
+      },
+      {
+        "country": "China",
+        "views": 46184
+      },
+      {
+        "country": "United Kingdom",
+        "views": 29766
+      },
+      {
+        "country": "Viet Nam",
+        "views": 24815
+      },
+      {
+        "country": "Brazil",
+        "views": 17957
+      },
+      {
+        "country": "Hong Kong",
+        "views": 14993
+      },
+      {
+        "country": "France",
+        "views": 12664
+      },
+      {
+        "country": "Germany",
+        "views": 12522
+      },
+      {
+        "country": "Mexico",
+        "views": 9771
+      }
+    ],
+    "other_views": 134645,
+    "total_views": 470725,
+    "country_count": 211,
+    "suppressed_below": 5
+  },
+  "notes": [
+    "Usage counts are total (not unique) views compiled nightly by OJS, with known bots and double-clicks removed.",
+    "OJS's bot list does not catch all automated traffic; usage and country figures include some.",
+    "Days to first decision counts author-facing decisions (accept, revisions, decline); sending a manuscript to review is not counted as a decision.",
+    "ojs_p80_* fields are OJS's own figures: the number of days within which 80% of submissions received that decision."
+  ]
+}
